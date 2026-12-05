@@ -147,7 +147,7 @@ export default function AnalyticsPage() {
     }
   };
 
-  const handleDownloadPDF = async () => {
+  /* const handleDownloadPDF = async () => {
     try {
       setLoading(true);
       const response = await fetch('/api/admin/analytics/download-pdf', {
@@ -176,7 +176,7 @@ export default function AnalyticsPage() {
     } finally {
       setLoading(false);
     }
-  };
+  }; */
 
   const getDeviceIcon = (device: string) => {
     switch (device.toLowerCase()) {
@@ -268,13 +268,13 @@ export default function AnalyticsPage() {
             </Select>
             {isSuperAdmin && (
               <>
-                <Button 
+                {/* <Button 
                   variant="outline" 
                   onClick={handleDownloadPDF}
                   className="text-blue-600 border-blue-600 hover:bg-blue-50"
                 >
                   📊 Télécharger PDF
-                </Button>
+                </Button> */}
                 <Button 
                   variant="outline" 
                   onClick={handleManualCleanup}
