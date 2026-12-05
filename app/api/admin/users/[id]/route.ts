@@ -44,7 +44,6 @@ export async function GET(
             articles: true,
             comments: true,
             contacts: true,
-            payments: true,
           },
         },
         articles: {
@@ -205,7 +204,6 @@ export async function DELETE(
             articles: true,
             comments: true,
             contacts: true,
-            payments: true,
           },
         },
       },
@@ -274,7 +272,7 @@ export async function DELETE(
     console.log(`   - Abonnements aux catégories supprimés: ${deletedCategorySubscriptions.count}`);
 
     // 9. Supprimer l'historique des achats AVANT les paiements
-    const deletedPurchaseHistory = await prisma.purchaseHistory.deleteMany({
+/*     const deletedPurchaseHistory = await prisma.purchaseHistory.deleteMany({
       where: { userId: id }
     });
     console.log(`   - Historique des achats supprimé: ${deletedPurchaseHistory.count}`);
@@ -284,7 +282,7 @@ export async function DELETE(
       where: { userId: id }
     });
     console.log(`   - Paiements supprimés: ${deletedPayments.count}`);
-
+ */
     // 11. Supprimer les articles créés par l'utilisateur
     const deletedArticles = await prisma.article.deleteMany({
       where: { userId: id }
@@ -304,10 +302,10 @@ export async function DELETE(
     console.log(`   - Sessions 2FA supprimées: ${deleted2FASessions.count}`);
 
     // 14. Supprimer les factures et leurs éléments
-    const deletedInvoices = await prisma.invoice.deleteMany({
+  /*   const deletedInvoices = await prisma.invoice.deleteMany({
       where: { userId: id }
     });
-    console.log(`   - Factures supprimées: ${deletedInvoices.count}`);
+    console.log(`   - Factures supprimées: ${deletedInvoices.count}`); */
 
     // 15. Enfin, supprimer l'utilisateur lui-même
     await prisma.user.delete({
@@ -319,9 +317,9 @@ export async function DELETE(
     console.log(`   - Articles: ${deletedArticles.count}`);
     console.log(`   - Commentaires: ${deletedComments.count}`);
     console.log(`   - Contacts: ${deletedContacts.count}`);
-    console.log(`   - Paiements: ${deletedPayments.count}`);
+    /* console.log(`   - Paiements: ${deletedPayments.count}`);
     console.log(`   - Historique des achats: ${deletedPurchaseHistory.count}`);
-    console.log(`   - Factures: ${deletedInvoices.count}`);
+    console.log(`   - Factures: ${deletedInvoices.count}`); */
     console.log(`   - Analytics: ${deletedPageViews.count} + ${deletedArticleViews.count} + ${deletedUserSessions.count}`);
     console.log(`   - 2FA: ${deleted2FASessions.count} + ${deleted2FACodes.count}`);
     console.log(`   - Autres: ${deletedNotifications.count} + ${deletedRatings.count} + ${deletedCategorySubscriptions.count}`);
