@@ -74,7 +74,7 @@ export default function RenfortForm({ source }: { source: string }) {
             <option value="" disabled>Choisir…</option>
             <option>Conducteur de travaux</option>
             <option>Chef de chantier</option>
-            <option>Chargé d'affaires</option>
+            <option>Chargé d&apos;affaires</option>
             <option>Autre</option>
           </select>
         </div>
@@ -94,7 +94,7 @@ export default function RenfortForm({ source }: { source: string }) {
 
       {status === "error" && (
         <p role="alert" className="text-sm font-semibold text-red-700">
-          L'envoi a échoué. Réessayez ou appelez-nous au 01 85 09 97 48.
+          L&apos;envoi a échoué. Réessayez ou appelez-nous au 01 85 09 97 48.
         </p>
       )}
     </form>

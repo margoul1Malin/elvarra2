@@ -198,7 +198,7 @@ export default function ContactForm({
               <input id="localisation" name="localisation" type="text" placeholder="Ville ou département" className={field} />
             </div>
             <div>
-              <Label htmlFor="frequence">Fréquence d'intervention envisagée</Label>
+              <Label htmlFor="frequence">Fréquence d&apos;intervention envisagée</Label>
               <select id="frequence" name="frequence" defaultValue="" className={field}>
                 <option value="">À préciser</option>
                 {FREQUENCES.map((f) => (

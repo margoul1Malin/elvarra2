@@ -30,7 +30,7 @@ export default function Footer() {
             <li><Link href="/ressources" className="hover:text-white transition-colors">Ressources</Link></li>
             <li><Link href="/contact" className="hover:text-white transition-colors">Contact</Link></li>
             <li><Link href="/a-propos" className="hover:text-white transition-colors">A propos</Link></li>
-            <li><Link href="/donneurs-ordre-appels-offres" className="hover:text-white transition-colors">Donneur d'Ordres Appels d'offres </Link></li>
+            <li><Link href="/donneurs-ordre-appels-offres" className="hover:text-white transition-colors">Donneur d&apos;Ordres Appels d&apos;offres </Link></li>
             <li><Link href="/etudes-conseil-amo" className="hover:text-white transition-colors">Etudes, Conseils, AMO</Link></li>
           </ul>
         </div>
@@ -38,7 +38,7 @@ export default function Footer() {
           <h4 className="text-sm font-semibold text-white">Prestations</h4>
           <ul className="mt-4 space-y-2 text-sm text-blue-100">
             <li><Link href="/prestations/chef-de-chantier-externalise" className="hover:text-white transition-colors">Chef de chantier externalisé</Link></li>
-            <li><Link href="/prestations/charge-d-affaires-externalise" className="hover:text-white transition-colors">Chargé d'affaires externalisé</Link></li>
+            <li><Link href="/prestations/charge-d-affaires-externalise" className="hover:text-white transition-colors">Chargé d&apos;affaires externalisé</Link></li>
             <li><Link href="/prestations/conducteur-de-travaux-externalise" className="hover:text-white transition-colors">Conducteur de travaux externalisé</Link></li>
           </ul>
         </div>

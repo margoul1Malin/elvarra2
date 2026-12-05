@@ -16,9 +16,7 @@ import {
   Menu,
   User,
   LogOut,
-  Settings,
   ChevronDown,
-  CreditCard,
   Bell,
   Shield
 } from "lucide-react";

@@ -38,7 +38,7 @@ export default function ContactPage() {
 
             <p className="border-t border-[#FCFBF8]/20 pt-6 text-lg">
               Présentez-nous votre situation afin que nous puissions identifier les modalités
-              d'intervention adaptées à votre besoin.
+              d&apos;intervention adaptées à votre besoin.
             </p>
 
             <div className="mt-14">
@@ -74,7 +74,7 @@ export default function ContactPage() {
                   </a>
                 </dd>
 
-                <dt className="text-[#FCFBF8]/70">Zone d'intervention</dt>
+                <dt className="text-[#FCFBF8]/70">Zone d&apos;intervention</dt>
                 <dd>Paris et Île-de-France</dd>
               </dl>
             </div>

@@ -62,8 +62,8 @@ export default async function CategoriesPage() {
           </h1>
           <p className="mt-6 max-w-3xl text-lg text-[#FCFBF8]/85 sm:text-xl">
             Articles, analyses et guides pratiques classés par domaine : conduite de travaux, gestion
-            d'affaires, organisation de chantier, recrutement et externalisation, rentabilité et
-            pilotage d'entreprise, études et assistance à maîtrise d'ouvrage.
+            d&apos;affaires, organisation de chantier, recrutement et externalisation, rentabilité et
+            pilotage d&apos;entreprise, études et assistance à maîtrise d&apos;ouvrage.
           </p>
           <Link
             href="/ressources"

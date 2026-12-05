@@ -142,7 +142,7 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
             <div className="rounded-xl border border-[#071A31]/20 bg-white p-10 text-center sm:p-14">
               <h2 className="text-2xl font-bold">Aucun article dans cette catégorie</h2>
               <p className="mx-auto mt-3 max-w-xl text-lg text-[#071A31]/80">
-                Aucun article n'est disponible dans la catégorie « {category.name} » pour le moment.
+                Aucun article n&apos;est disponible dans la catégorie « {category.name} » pour le moment.
               </p>
               <Link href="/ressources" className={`${btnOutlineOnLight} mt-8`}>
                 Voir tous les articles

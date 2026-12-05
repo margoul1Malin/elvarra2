@@ -10,7 +10,6 @@ import {
   FileText, 
   Users, 
   Mail, 
-  CreditCard, 
   Shield,
   TrendingUp,
   Tag,

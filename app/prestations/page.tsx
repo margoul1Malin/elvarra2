@@ -90,13 +90,13 @@ export default function PrestationsPage() {
           <div className="max-w-3xl">
             <h2 className="text-2xl font-bold sm:text-3xl">À partir de 550 € HT par semaine</h2>
             <p className="mt-3 text-lg text-[#071A31]/80">
-              Tarif correspondant à une journée d'intervention hebdomadaire dans le cadre d'une
+              Tarif correspondant à une journée d&apos;intervention hebdomadaire dans le cadre d&apos;une
               mission récurrente. Proposition définitive établie selon le périmètre de la
               prestation.
             </p>
           </div>
           <Link href="/fonctionnement-tarifs" className={`${btnOutlineOnLight} shrink-0`}>
-            Découvrir nos modalités d'intervention
+            Découvrir nos modalités d&apos;intervention
           </Link>
         </div>
       </section>
@@ -105,7 +105,7 @@ export default function PrestationsPage() {
       <section className="darkbg px-6 py-20 text-center text-[#FCFBF8] sm:py-24">
         <div className="mx-auto max-w-3xl">
           <p className="text-2xl font-bold leading-snug sm:text-3xl">
-            Échangeons sur vos besoins et identifions ensemble la solution d'intervention adaptée à
+            Échangeons sur vos besoins et identifions ensemble la solution d&apos;intervention adaptée à
             votre entreprise.
           </p>
           <Link href="/contact" className={`${btnOnDark} mt-8`}>

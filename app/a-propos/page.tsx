@@ -89,8 +89,8 @@ export default function AProposPage() {
           <div className="border-t border-[#FCFBF8]/30 pt-8 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0">
             <p className="text-7xl font-extrabold leading-none sm:text-8xl">15</p>
             <p className="mt-4 text-lg text-[#FCFBF8]/85">
-              années d'expérience dans la rénovation tous corps d'état, la direction d'entreprise
-              et la gestion d'affaires.
+              années d&apos;expérience dans la rénovation tous corps d&apos;état, la direction d&apos;entreprise
+              et la gestion d&apos;affaires.
             </p>
           </div>
         </div>
@@ -102,14 +102,14 @@ export default function AProposPage() {
           <h2 className="text-3xl font-bold leading-tight tracking-tight">Notre histoire</h2>
           <div className="max-w-3xl space-y-6 text-lg leading-relaxed text-[#071A31]/90 sm:text-xl">
             <p>
-              ELVARRA est née d'un constat simple : les entreprises du bâtiment ont besoin de
+              ELVARRA est née d&apos;un constat simple : les entreprises du bâtiment ont besoin de
               compétences opérationnelles expérimentées, mais leur charge de travail ne justifie
-              pas toujours le recrutement d'un collaborateur supplémentaire à temps plein.
+              pas toujours le recrutement d&apos;un collaborateur supplémentaire à temps plein.
             </p>
             <p>
-              Après 15 années d'expérience dans la rénovation tous corps d'état, la direction
-              d'entreprise et la gestion d'affaires, son fondateur a développé une approche
-              pragmatique de l'externalisation.
+              Après 15 années d&apos;expérience dans la rénovation tous corps d&apos;état, la direction
+              d&apos;entreprise et la gestion d&apos;affaires, son fondateur a développé une approche
+              pragmatique de l&apos;externalisation.
             </p>
           </div>
         </div>
@@ -143,9 +143,9 @@ export default function AProposPage() {
                 leur <strong>flexibilité</strong>.
               </p>
               <p>
-                Trop souvent, le dirigeant d'une entreprise du bâtiment cumule les rôles : il
-                chiffre, planifie, suit les chantiers et gère la relation client. ELVARRA l'aide à
-                déléguer les fonctions qui l'éloignent de l'essentiel, sans le contraindre à un
+                Trop souvent, le dirigeant d&apos;une entreprise du bâtiment cumule les rôles : il
+                chiffre, planifie, suit les chantiers et gère la relation client. ELVARRA l&apos;aide à
+                déléguer les fonctions qui l&apos;éloignent de l&apos;essentiel, sans le contraindre à un
                 recrutement qui ne correspond pas à son besoin.
               </p>
             </div>
@@ -212,7 +212,7 @@ export default function AProposPage() {
         <div className={container}>
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Nos valeurs</h2>
           <p className="mt-6 max-w-3xl text-lg text-[#071A31]/85">
-            Cinq principes guident chacune de nos interventions, du premier échange jusqu'au suivi
+            Cinq principes guident chacune de nos interventions, du premier échange jusqu&apos;au suivi
             de la mission.
           </p>
 
@@ -254,10 +254,10 @@ export default function AProposPage() {
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
               {founder.name ?? "Le fondateur d'ELVARRA"}
             </h2>
-            {founder.name && <p className="mt-2 text-lg font-semibold text-[#071A31]/70">Fondateur d'ELVARRA</p>}
+            {founder.name && <p className="mt-2 text-lg font-semibold text-[#071A31]/70">Fondateur d&apos;ELVARRA</p>}
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#071A31]/90">
-              15 années d'expérience dans la rénovation tous corps d'état, la direction
-              d'entreprise, le chiffrage, la gestion d'affaires et le pilotage d'opérations.
+              15 années d&apos;expérience dans la rénovation tous corps d&apos;état, la direction
+              d&apos;entreprise, le chiffrage, la gestion d&apos;affaires et le pilotage d&apos;opérations.
             </p>
 
             {founder.linkedin && (
@@ -278,7 +278,7 @@ export default function AProposPage() {
       <section className="darkbg px-6 py-20 text-center text-[#FCFBF8] sm:py-24">
         <div className="mx-auto max-w-3xl">
           <p className="text-2xl font-bold leading-snug sm:text-3xl">
-            Échangeons sur vos besoins et identifions ensemble la solution d'intervention adaptée à
+            Échangeons sur vos besoins et identifions ensemble la solution d&apos;intervention adaptée à
             votre entreprise.
           </p>
           <Link href="/contact" className={`${btnOnDark} mt-8`}>

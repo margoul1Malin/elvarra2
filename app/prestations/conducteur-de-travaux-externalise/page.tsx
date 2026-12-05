@@ -86,7 +86,7 @@ export default function ConducteurDeTravauxExternalisePage() {
             Conducteur de travaux externalisé en Île-de-France
           </h1>
           <p className="max-w-3xl text-lg text-[#FCFBF8]/90 sm:text-xl">
-            Pilotez vos opérations avec davantage de visibilité, de méthode et d'organisation.
+            Pilotez vos opérations avec davantage de visibilité, de méthode et d&apos;organisation.
           </p>
           <Link href="/contact" className={`${btnPrimaryOnDark} mt-4`}>
             Externaliser ma conduite de travaux
@@ -112,7 +112,7 @@ export default function ConducteurDeTravauxExternalisePage() {
               opération maîtrisée.
             </h2>
             <p className="relative mt-6 max-w-4xl text-lg text-[#071A31]/85">
-              Le <strong>conducteur de travaux</strong> joue un rôle central dans la réussite d'une
+              Le <strong>conducteur de travaux</strong> joue un rôle central dans la réussite d&apos;une
               opération : préparation, planification, coordination, suivi économique et anticipation
               des difficultés. Lorsque cette fonction est insuffisamment tenue, les retards, les
               dépassements de budget et les tensions entre intervenants apparaissent rapidement.
@@ -143,12 +143,12 @@ export default function ConducteurDeTravauxExternalisePage() {
           <div className="darkbg mx-auto max-w-4xl rounded-xl px-8 py-10 text-[#FCFBF8] sm:px-14 sm:py-12">
             <p className="text-xl leading-relaxed sm:text-2xl">
               <strong className="font-bold">ELVARRA</strong> permet aux entreprises du bâtiment
-              d'<strong className="font-bold">externaliser tout ou partie de cette fonction</strong>,
+              d&apos;<strong className="font-bold">externaliser tout ou partie de cette fonction</strong>,
               selon leur organisation et leur charge de travail.
             </p>
             <p className="mt-6 border-t border-[#FCFBF8]/20 pt-6 text-lg text-[#FCFBF8]/85">
               Notre intervention constitue une <strong>alternative</strong> ou un{" "}
-              <strong>complément au recrutement</strong> d'un conducteur de travaux salarié.
+              <strong>complément au recrutement</strong> d&apos;un conducteur de travaux salarié.
             </p>
           </div>
         </div>
@@ -157,7 +157,7 @@ export default function ConducteurDeTravauxExternalisePage() {
       {/* ───────── MISSIONS ───────── */}
       <section className="border-y border-[#071A31]/10 bg-white py-20 sm:py-28">
         <div className={container}>
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Nos domaines d'intervention</h2>
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Nos domaines d&apos;intervention</h2>
 
           <div className="mt-12 border-b border-[#071A31]/15">
             {missions.map((m) => (
@@ -259,10 +259,10 @@ export default function ConducteurDeTravauxExternalisePage() {
               <h3 className="text-2xl font-bold">Conducteur de travaux externalisé</h3>
               <ul className="mt-6 space-y-3 text-lg text-[#FCFBF8]/90">
                 {[
-                  <>Intervention à <strong>temps partagé</strong>, à partir d'une journée par semaine</>,
+                  <>Intervention à <strong>temps partagé</strong>, à partir d&apos;une journée par semaine</>,
                   <><strong>Mobilisation rapide</strong> selon disponibilité</>,
-                  <><strong>Budget défini à l'avance</strong> et durée adaptée à votre besoin</>,
-                  <>Adapté à un <strong>pic d'activité</strong>, à un remplacement ou à un besoin ponctuel</>,
+                  <><strong>Budget défini à l&apos;avance</strong> et durée adaptée à votre besoin</>,
+                  <>Adapté à un <strong>pic d&apos;activité</strong>, à un remplacement ou à un besoin ponctuel</>,
                 ].map((item, i) => (
                   <li key={i} className="flex items-start gap-3">
                     <Check light />
@@ -298,7 +298,7 @@ export default function ConducteurDeTravauxExternalisePage() {
                   answer: (
                     <p>
                       <strong>Plannings actualisés</strong>, <strong>tableaux de bord</strong> et{" "}
-                      <strong>reporting</strong> sur l'avancement et les budgets. La fréquence des
+                      <strong>reporting</strong> sur l&apos;avancement et les budgets. La fréquence des
                       interventions et les livrables sont définis contractuellement.
                     </p>
                   ),
@@ -308,7 +308,7 @@ export default function ConducteurDeTravauxExternalisePage() {
                   answer: (
                     <p>
                       Nous accompagnons les <strong>entreprises du bâtiment</strong> à Paris et en
-                      Île-de-France. Le périmètre de la mission est précisé lors de l'échange
+                      Île-de-France. Le périmètre de la mission est précisé lors de l&apos;échange
                       initial.
                     </p>
                   ),
@@ -318,7 +318,7 @@ export default function ConducteurDeTravauxExternalisePage() {
                   answer: (
                     <p>
                       Par un <strong>échange initial</strong> sur votre organisation et vos
-                      opérations, suivi d'une proposition précisant les prestations, la durée et les
+                      opérations, suivi d&apos;une proposition précisant les prestations, la durée et les
                       honoraires. Vous pouvez{" "}
                       <Link href="/contact" className="font-semibold underline underline-offset-4">
                         nous contacter

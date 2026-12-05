@@ -259,7 +259,7 @@ export default async function Home() {
                 <p>Votre besoin ne justifie pas toujours un poste permanent à temps plein.</p>
                 <p>
                   ELVARRA vous permet de bénéficier de compétences opérationnelles adaptées à votre
-                  activité, à partir d'une journée par semaine.
+                  activité, à partir d&apos;une journée par semaine.
                 </p>
                 <p>
                   Notre intervention peut constituer une solution temporaire pendant votre
@@ -292,7 +292,7 @@ export default async function Home() {
           <h2 className="max-w-3xl text-3xl font-bold tracking-tight sm:text-4xl">
             Retrouvez du temps pour développer votre activité.
           </h2>
-          <p className="mt-6 text-lg text-[#071A31]/80">L'intervention d'ELVARRA vise à vous permettre de :</p>
+          <p className="mt-6 text-lg text-[#071A31]/80">L&apos;intervention d&apos;ELVARRA vise à vous permettre de :</p>
           <ul className="mt-8 grid gap-x-12 gap-y-5 md:grid-cols-2">
             {benefices.map((b) => (
               <li key={b} className="flex items-start gap-3 border-b border-[#071A31]/10 pb-5 text-lg">
@@ -346,7 +346,7 @@ export default async function Home() {
                 ))}
               </ul>
               <Link href="/fonctionnement-tarifs" className={`${btnSecondaryOnLight} mt-8`}>
-                Découvrir nos modalités d'intervention
+                Découvrir nos modalités d&apos;intervention
               </Link>
             </div>
 
@@ -356,7 +356,7 @@ export default async function Home() {
                 550 € <span className="text-2xl font-semibold text-[#FCFBF8]/80">HT par semaine</span>
               </p>
               <p className="mt-6 text-[#FCFBF8]/80">
-                Tarif correspondant à une journée d'intervention hebdomadaire dans le cadre d'une
+                Tarif correspondant à une journée d&apos;intervention hebdomadaire dans le cadre d&apos;une
                 mission récurrente. Proposition définitive établie selon le périmètre de la
                 prestation.
               </p>
@@ -369,17 +369,17 @@ export default async function Home() {
       <section className="border-y border-[#071A31]/10 bg-white py-20 sm:py-24">
         <div className={`${container} grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-16`}>
           <h2 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
-            Une expertise construite sur 15 années d'expérience dans le bâtiment.
+            Une expertise construite sur 15 années d&apos;expérience dans le bâtiment.
           </h2>
           <div className="space-y-4 text-lg text-[#071A31]/85">
             <p>
-              ELVARRA est née d'une connaissance concrète des difficultés rencontrées par les
-              dirigeants d'entreprises du bâtiment.
+              ELVARRA est née d&apos;une connaissance concrète des difficultés rencontrées par les
+              dirigeants d&apos;entreprises du bâtiment.
             </p>
             <p>
-              Son fondateur bénéficie de 15 années d'expérience dans la rénovation tous corps
-              d'état, la direction d'entreprise, le chiffrage, la gestion d'affaires et le pilotage
-              d'opérations.
+              Son fondateur bénéficie de 15 années d&apos;expérience dans la rénovation tous corps
+              d&apos;état, la direction d&apos;entreprise, le chiffrage, la gestion d&apos;affaires et le pilotage
+              d&apos;opérations.
             </p>
             <p>
               Cette expérience permet à ELVARRA de proposer une approche pragmatique, fondée sur les
@@ -397,15 +397,15 @@ export default async function Home() {
         <div className={container}>
           <div className="flex flex-col items-start justify-between gap-6 rounded-xl border border-[#071A31]/20 p-8 md:flex-row md:items-center">
             <div className="max-w-3xl">
-              <h2 className="text-2xl font-bold">Vous êtes un donneur d'ordre ?</h2>
+              <h2 className="text-2xl font-bold">Vous êtes un donneur d&apos;ordre ?</h2>
               <p className="mt-3 text-lg text-[#071A31]/80">
-                ELVARRA accompagne également les maîtres d'ouvrage, collectivités, établissements
-                publics et entreprises privées dans le cadre de missions d'études, de conseil et
-                d'assistance opérationnelle.
+                ELVARRA accompagne également les maîtres d&apos;ouvrage, collectivités, établissements
+                publics et entreprises privées dans le cadre de missions d&apos;études, de conseil et
+                d&apos;assistance opérationnelle.
               </p>
             </div>
             <Link href="/donneurs-ordre-appels-offres" className={`${btnSecondaryOnLight} shrink-0`}>
-              Découvrir notre offre pour les donneurs d'ordre
+              Découvrir notre offre pour les donneurs d&apos;ordre
             </Link>
           </div>
         </div>
@@ -446,7 +446,7 @@ export default async function Home() {
             Vos chantiers méritent toute votre attention. Votre développement aussi.
           </h2>
           <p className="mt-6 text-lg text-[#FCFBF8]/85">
-            Échangeons sur vos besoins et identifions ensemble la solution d'intervention adaptée à
+            Échangeons sur vos besoins et identifions ensemble la solution d&apos;intervention adaptée à
             votre entreprise.
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-5 sm:flex-row">

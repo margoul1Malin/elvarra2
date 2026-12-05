@@ -80,7 +80,7 @@ export default function RenfortAlternativeRecrutementPage() {
       {/* ───────── HERO (fond clair, titre à gauche) ───────── */}
       <section className="mx-auto w-full max-w-6xl px-6 pb-20 pt-16 sm:pb-28 sm:pt-24">
         <h1 className="max-w-5xl text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-6xl lg:text-7xl">
-          Vous recherchez un conducteur de travaux ou un chargé d'affaires ?
+          Vous recherchez un conducteur de travaux ou un chargé d&apos;affaires ?
         </h1>
 
         <div className="mt-10 grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-end">
@@ -117,10 +117,10 @@ export default function RenfortAlternativeRecrutementPage() {
             </p>
             <p className="py-6">
               ELVARRA propose des prestations externalisées en conduite de travaux, suivi de
-              chantier et gestion d'affaires pour renforcer votre organisation selon vos besoins.
+              chantier et gestion d&apos;affaires pour renforcer votre organisation selon vos besoins.
             </p>
             <p className="pt-6">
-              Vous pouvez faire appel à ELVARRA pendant votre recrutement ou choisir d'externaliser
+              Vous pouvez faire appel à ELVARRA pendant votre recrutement ou choisir d&apos;externaliser
               durablement une partie de vos fonctions opérationnelles.
             </p>
           </div>
@@ -137,7 +137,7 @@ export default function RenfortAlternativeRecrutementPage() {
           <div className="mt-12 overflow-x-auto rounded-xl border border-[#071A31]/20 bg-white">
             <table className="w-full min-w-[680px] border-collapse text-left text-base sm:text-lg">
               <caption className="sr-only">
-                Comparatif entre le recrutement d'un salarié et une prestation ELVARRA
+                Comparatif entre le recrutement d&apos;un salarié et une prestation ELVARRA
               </caption>
               <thead>
                 <tr>
@@ -181,7 +181,7 @@ export default function RenfortAlternativeRecrutementPage() {
           </div>
 
           <p className="mt-8 max-w-3xl text-lg text-[#071A31]/85 sm:text-xl">
-            L'externalisation est particulièrement pertinente lorsque le besoin est temporaire,
+            L&apos;externalisation est particulièrement pertinente lorsque le besoin est temporaire,
             évolutif ou ne justifie pas un poste à temps plein.
           </p>
         </div>
@@ -244,7 +244,7 @@ export default function RenfortAlternativeRecrutementPage() {
                 <span className="text-2xl font-semibold text-[#FCFBF8]/80">HT par semaine</span>
               </p>
               <p className="mt-4 text-lg text-[#FCFBF8]/85">
-                À partir de 550 € HT par semaine pour une journée d'intervention hebdomadaire.
+                À partir de 550 € HT par semaine pour une journée d&apos;intervention hebdomadaire.
               </p>
             </div>
             <p className="text-xl font-semibold lg:px-12">Missions de 3 à 6 mois, renouvelables.</p>

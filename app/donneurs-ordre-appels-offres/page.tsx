@@ -140,8 +140,8 @@ export default function DonneursOrdreAppelsOffresPage() {
               ELVARRA, votre partenaire en assistance et pilotage opérationnel de travaux.
             </h1>
             <p className="mt-6 max-w-3xl text-lg text-[#FCFBF8]/85 sm:text-xl">
-              Des prestations d'études, de conseil et d'accompagnement adaptées aux besoins des
-              donneurs d'ordre publics et privés.
+              Des prestations d&apos;études, de conseil et d&apos;accompagnement adaptées aux besoins des
+              donneurs d&apos;ordre publics et privés.
             </p>
           </div>
         </div>
@@ -156,12 +156,12 @@ export default function DonneursOrdreAppelsOffresPage() {
             travaux.
           </p>
           <p>
-            Notre approche repose sur l'expérience métier, la compréhension des contraintes
+            Notre approche repose sur l&apos;expérience métier, la compréhension des contraintes
             opérationnelles, la rigueur méthodologique et la traçabilité des interventions.
           </p>
           <p>
             Nous étudions les consultations publiques et privées correspondant à nos domaines de
-            compétence et à nos capacités d'intervention.
+            compétence et à nos capacités d&apos;intervention.
           </p>
         </div>
       </Block>
@@ -206,11 +206,11 @@ export default function DonneursOrdreAppelsOffresPage() {
       <Block title="Capacités professionnelles" white>
         <div className="max-w-3xl space-y-5 text-lg leading-relaxed text-[#071A31]/90">
           <p>
-            ELVARRA s'appuie sur les 15 années d'expérience de son fondateur dans le bâtiment, la
-            rénovation tous corps d'état, la gestion d'affaires et la direction d'entreprise.
+            ELVARRA s&apos;appuie sur les 15 années d&apos;expérience de son fondateur dans le bâtiment, la
+            rénovation tous corps d&apos;état, la gestion d&apos;affaires et la direction d&apos;entreprise.
           </p>
           <p>
-            Les compétences mobilisées, les moyens d'intervention et les garanties applicables sont
+            Les compétences mobilisées, les moyens d&apos;intervention et les garanties applicables sont
             précisés dans les réponses aux consultations.
           </p>
           <p>
@@ -268,8 +268,8 @@ export default function DonneursOrdreAppelsOffresPage() {
       <Block title="Consultations publiques et privées">
         <div className="max-w-3xl space-y-5 text-lg leading-relaxed text-[#071A31]/90">
           <p>
-            ELVARRA étudie les opportunités d'intervention dans le cadre de marchés de prestations
-            intellectuelles, de missions de conseil et d'assistance opérationnelle.
+            ELVARRA étudie les opportunités d&apos;intervention dans le cadre de marchés de prestations
+            intellectuelles, de missions de conseil et d&apos;assistance opérationnelle.
           </p>
           <p>
             Les modalités de candidature et de contractualisation sont adaptées aux exigences de
@@ -277,7 +277,7 @@ export default function DonneursOrdreAppelsOffresPage() {
           </p>
           <p>
             ELVARRA peut également étudier des possibilités de collaboration avec des cabinets
-            d'ingénierie et des bureaux d'études, sous réserve de compatibilité des compétences,
+            d&apos;ingénierie et des bureaux d&apos;études, sous réserve de compatibilité des compétences,
             responsabilités et conditions contractuelles.
           </p>
         </div>
@@ -291,7 +291,7 @@ export default function DonneursOrdreAppelsOffresPage() {
           <div className="max-w-3xl">
             <p className="text-xl font-semibold leading-snug sm:text-2xl">
               Vous préparez une consultation ou recherchez un partenaire pour une mission
-              d'assistance technique, économique ou opérationnelle ?
+              d&apos;assistance technique, économique ou opérationnelle ?
             </p>
             <p className="mt-4 text-lg text-[#FCFBF8]/85">Contactez ELVARRA pour présenter votre besoin.</p>
 
@@ -305,7 +305,7 @@ export default function DonneursOrdreAppelsOffresPage() {
             </div>
 
             <p className="mt-8 border-t border-[#FCFBF8]/20 pt-6 text-sm text-[#FCFBF8]/75">
-              Pour les consultations publiques en cours, les échanges et remises d'offres doivent
+              Pour les consultations publiques en cours, les échanges et remises d&apos;offres doivent
               respecter les modalités prévues par le règlement de consultation.
             </p>
           </div>

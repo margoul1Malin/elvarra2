@@ -25,10 +25,6 @@ function Check({ light = false }: { light?: boolean }) {
   );
 }
 
-const questions = [
-  "Vous gérez plusieurs chantiers simultanément et ne pouvez pas être présent partout ?",
-  "Vos équipes nécessitent un accompagnement complémentaire pour assurer le bon déroulement des travaux ?",
-];
 
 const missions = [
   {
@@ -105,14 +101,14 @@ export default function ChefDeChantierExternalisePage() {
               </h2>
               <p className="mt-6 text-lg text-[#071A31]/85">
                 Lorsque plusieurs chantiers avancent en parallèle, le dirigeant ne peut pas être
-                présent partout. Les visites s'espacent, les petits écarts s'accumulent et les
-                difficultés ne sont découvertes que lorsqu'elles coûtent déjà du temps et de
-                l'argent.
+                présent partout. Les visites s&apos;espacent, les petits écarts s&apos;accumulent et les
+                difficultés ne sont découvertes que lorsqu&apos;elles coûtent déjà du temps et de
+                l&apos;argent.
               </p>
               <p className="mt-4 text-lg text-[#071A31]/85">
                 Un <strong>chef de chantier externalisé</strong> apporte une{" "}
                 <strong>présence régulière et structurée</strong> sur vos opérations : il contrôle
-                l'avancement, coordonne les intervenants et vous remonte l'information utile, sans
+                l&apos;avancement, coordonne les intervenants et vous remonte l&apos;information utile, sans
                 que vous ayez à <strong>recruter un collaborateur supplémentaire</strong>.
               </p>
             </div>
@@ -163,7 +159,7 @@ export default function ChefDeChantierExternalisePage() {
                 text: (
                   <>
                     Des <strong>visites de chantier planifiées</strong> à la fréquence que vous
-                    choisissez, à partir d'une journée par semaine, selon la complexité de vos
+                    choisissez, à partir d&apos;une journée par semaine, selon la complexité de vos
                     opérations.
                   </>
                 ),
@@ -183,7 +179,7 @@ export default function ChefDeChantierExternalisePage() {
                 text: (
                   <>
                     Les <strong>points de blocage</strong> et les <strong>anomalies</strong> sont
-                    identifiés tôt, suivis jusqu'à leur correction et remontés au dirigeant.
+                    identifiés tôt, suivis jusqu&apos;à leur correction et remontés au dirigeant.
                   </>
                 ),
               },
@@ -259,7 +255,7 @@ export default function ChefDeChantierExternalisePage() {
                 visites et les responsabilités confiées.
               </p>
               <p>
-                Les besoins nécessitant une présence permanente font l'objet d'une étude spécifique.
+                Les besoins nécessitant une présence permanente font l&apos;objet d&apos;une étude spécifique.
               </p>
             </div>
           </div>
@@ -304,7 +300,7 @@ export default function ChefDeChantierExternalisePage() {
                 title: "Visiter",
                 text: (
                   <>
-                    Visites planifiées, <strong>contrôle de l'avancement</strong> et des
+                    Visites planifiées, <strong>contrôle de l&apos;avancement</strong> et des
                     réalisations constatées sur place.
                   </>
                 ),
@@ -322,7 +318,7 @@ export default function ChefDeChantierExternalisePage() {
                 title: "Corriger",
                 text: (
                   <>
-                    Suivi des <strong>actions correctives</strong> jusqu'à la levée des anomalies
+                    Suivi des <strong>actions correctives</strong> jusqu&apos;à la levée des anomalies
                     constatées.
                   </>
                 ),
@@ -355,7 +351,7 @@ export default function ChefDeChantierExternalisePage() {
                     "Quelle différence entre un chef de chantier externalisé et un salarié ?",
                   answer: (
                     <p>
-                      Un salarié est présent en continu et engage l'entreprise dans la durée. Un{" "}
+                      Un salarié est présent en continu et engage l&apos;entreprise dans la durée. Un{" "}
                       <strong>chef de chantier externalisé</strong> intervient à{" "}
                       <strong>temps partagé</strong>, selon un calendrier défini : vous ne payez que
                       le temps de mission, ce qui convient lorsque votre charge varie.
@@ -366,7 +362,7 @@ export default function ChefDeChantierExternalisePage() {
                   question: "À quelle fréquence intervenez-vous ?",
                   answer: (
                     <p>
-                      À partir d'<strong>une journée par semaine</strong>, pour des missions de{" "}
+                      À partir d&apos;<strong>une journée par semaine</strong>, pour des missions de{" "}
                       <strong>3 à 6 mois</strong>, renouvelables. La fréquence des visites et les
                       livrables sont fixés avant le démarrage.
                     </p>
@@ -395,8 +391,8 @@ export default function ChefDeChantierExternalisePage() {
                   question: "Et si mon chantier nécessite une présence permanente ?",
                   answer: (
                     <p>
-                      Les besoins nécessitant une <strong>présence permanente</strong> font l'objet
-                      d'une étude spécifique.{" "}
+                      Les besoins nécessitant une <strong>présence permanente</strong> font l&apos;objet
+                      d&apos;une étude spécifique.{" "}
                       <Link href="/contact" className="font-semibold underline underline-offset-4">
                         Parlons-en
                       </Link>

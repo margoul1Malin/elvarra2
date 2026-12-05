@@ -69,7 +69,7 @@ export default function EtudesConseilAmoPage() {
       <section className="darkbg text-[#FCFBF8] lg:mx-8 lg:rounded-b-2xl">
         <div className={`${container} pb-4 pt-16 sm:pt-24`}>
           <h1 className="max-w-4xl text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
-            Études, conseil et assistance à maîtrise d'ouvrage dans le bâtiment.
+            Études, conseil et assistance à maîtrise d&apos;ouvrage dans le bâtiment.
           </h1>
 
           <nav aria-label="Domaines d'intervention" className="mt-14 border-t border-[#FCFBF8]/30">
@@ -96,8 +96,8 @@ export default function EtudesConseilAmoPage() {
       <section className="py-20 sm:py-28">
         <div className={`${container} grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:gap-16`}>
           <p className="text-2xl font-semibold leading-snug sm:text-3xl">
-            ELVARRA accompagne les maîtres d'ouvrage professionnels, les entreprises et les donneurs
-            d'ordre publics ou privés dans la préparation, l'organisation et le suivi de leurs
+            ELVARRA accompagne les maîtres d&apos;ouvrage professionnels, les entreprises et les donneurs
+            d&apos;ordre publics ou privés dans la préparation, l&apos;organisation et le suivi de leurs
             projets de travaux.
           </p>
           <p className="border-[#071A31]/30 text-lg text-[#071A31]/85 lg:border-l-4 lg:pl-8">
@@ -139,8 +139,8 @@ export default function EtudesConseilAmoPage() {
 
             <div className="mt-10 space-y-3 rounded-lg border border-[#FCFBF8]/20 bg-[#FCFBF8]/5 p-6 text-[#FCFBF8]/90">
               <p>
-                Les missions d'AMO sont réalisées pour le compte du maître d'ouvrage, dans le
-                respect de l'indépendance nécessaire à cette fonction.
+                Les missions d&apos;AMO sont réalisées pour le compte du maître d&apos;ouvrage, dans le
+                respect de l&apos;indépendance nécessaire à cette fonction.
               </p>
               <p>
                 Chaque intervention est étudiée au regard des compétences requises, des

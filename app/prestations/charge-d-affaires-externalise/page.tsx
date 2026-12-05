@@ -67,13 +67,13 @@ export default function ChargeAffairesBtpExternalisePage() {
       <section className="darkbg relative overflow-hidden rounded-b-2xl text-[#FCFBF8] shadow-2xl lg:mx-8 lg:rounded-t-2xl">
         <div className="relative z-10 mx-auto flex min-h-[460px] max-w-4xl flex-col items-center justify-center gap-6 px-6 py-20 text-center">
           <h1 className="text-4xl font-extrabold leading-tight tracking-tight drop-shadow-[0_0_20px_rgba(0,0,0,0.6)] sm:text-5xl lg:text-6xl">
-            Chargé d'affaires BTP externalisé en Île-de-France
+            Chargé d&apos;affaires BTP externalisé en Île-de-France
           </h1>
           <p className="max-w-3xl text-lg text-[#FCFBF8]/90 sm:text-xl">
             Développez votre activité et améliorez la gestion de vos affaires sans nécessairement recruter à temps plein.
           </p>
           <Link href="/contact" className={`${btnPrimaryOnDark} mt-4`}>
-            Externaliser ma gestion d'affaires
+            Externaliser ma gestion d&apos;affaires
           </Link>
         </div>
       </section>
@@ -99,7 +99,7 @@ export default function ChargeAffairesBtpExternalisePage() {
               <strong>devis</strong>, la préparation des travaux et le suivi des opérations, les
               dirigeants du bâtiment doivent gérer de nombreuses fonctions simultanément. Faute de
               temps, des demandes restent sans réponse, des devis partent tard et la rentabilité
-              réelle des affaires n'est connue qu'une fois les travaux terminés.
+              réelle des affaires n&apos;est connue qu&apos;une fois les travaux terminés.
             </p>
           </div>
 
@@ -128,7 +128,7 @@ export default function ChargeAffairesBtpExternalisePage() {
             <p className="text-xl leading-relaxed sm:text-2xl">
               <strong className="font-bold">ELVARRA</strong> intervient pour renforcer votre{" "}
               <strong className="font-bold">organisation commerciale et opérationnelle</strong>, de
-              la qualification des demandes jusqu'au suivi économique des affaires.
+              la qualification des demandes jusqu&apos;au suivi économique des affaires.
             </p>
           </div>
         </div>
@@ -191,8 +191,8 @@ export default function ChargeAffairesBtpExternalisePage() {
             <div className="flex items-start gap-3 rounded-lg border border-[#FCFBF8]/20 bg-[#FCFBF8]/5 p-5 text-lg">
               <Check light />
               <p>
-                ELVARRA vous permet de renforcer votre gestion d'affaires en bénéficiant d'une
-                intervention adaptée à votre volume d'activité.
+                ELVARRA vous permet de renforcer votre gestion d&apos;affaires en bénéficiant d&apos;une
+                intervention adaptée à votre volume d&apos;activité.
               </p>
             </div>
             <div className="flex items-start gap-3 rounded-lg border border-[#FCFBF8]/20 bg-[#FCFBF8]/5 p-5 text-lg">
@@ -210,7 +210,7 @@ export default function ChargeAffairesBtpExternalisePage() {
             Ce que vous gardez, ce que nous prenons en charge.
           </h2>
           <p className="mt-6 max-w-3xl text-lg text-[#071A31]/85">
-            L'externalisation de la gestion d'affaires ne vous dessaisit pas de votre entreprise :
+            L&apos;externalisation de la gestion d&apos;affaires ne vous dessaisit pas de votre entreprise :
             elle décharge votre quotidien des tâches répétitives et chronophages.
           </p>
 
@@ -262,7 +262,7 @@ export default function ChargeAffairesBtpExternalisePage() {
                   question: "Qu'est-ce qu'un chargé d'affaires BTP externalisé ?",
                   answer: (
                     <p>
-                      C'est un professionnel qui assure, <strong>à temps partagé</strong>, la
+                      C&apos;est un professionnel qui assure, <strong>à temps partagé</strong>, la
                       gestion commerciale et le suivi de vos affaires : demandes clients, devis,
                       préparation des travaux et suivi économique. Vous bénéficiez de cette
                       compétence sans <strong>recruter à temps plein</strong>.
@@ -295,7 +295,7 @@ export default function ChargeAffairesBtpExternalisePage() {
                   answer: (
                     <p>
                       Les missions démarrent <strong>à partir de 550 € HT par semaine</strong>, pour
-                      une journée d'intervention hebdomadaire dans le cadre d'une mission récurrente.
+                      une journée d&apos;intervention hebdomadaire dans le cadre d&apos;une mission récurrente.
                       La proposition définitive est établie selon le périmètre. Détails sur la page{" "}
                       <Link
                         href="/fonctionnement-tarifs"
@@ -320,7 +320,7 @@ export default function ChargeAffairesBtpExternalisePage() {
             href="/contact"
             className="inline-flex items-center justify-center rounded-md clearbg px-8 py-4 text-lg font-semibold darktxt transition hover:bg-[#0d2a4d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#071A31]"
           >
-            Externaliser ma gestion d'affaires
+            Externaliser ma gestion d&apos;affaires
           </Link>
         </div>
       </section>

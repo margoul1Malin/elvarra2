@@ -12,7 +12,6 @@ import {
   Trash2, 
   Eye, 
   EyeOff, 
-  Star, 
   DollarSign, 
   Calendar,
   User,

@@ -42,7 +42,6 @@ import {
   Star,
   MoreHorizontal,
   Filter,
-  DollarSign
 } from "lucide-react";
 
 

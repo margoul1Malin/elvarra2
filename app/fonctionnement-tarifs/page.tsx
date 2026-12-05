@@ -132,7 +132,7 @@ export default function FonctionnementTarifsPage() {
           <article id="forfait" className="flex scroll-mt-8 flex-col rounded-xl border border-[#071A31]/20 bg-white p-8 sm:p-10">
             <h2 className="text-2xl font-bold leading-tight">Le pilotage au forfait par chantier</h2>
             <p className="mt-4 text-[#071A31]/85">
-              Cette formule s'adresse aux entreprises souhaitant externaliser un périmètre de suivi
+              Cette formule s&apos;adresse aux entreprises souhaitant externaliser un périmètre de suivi
               défini sur une ou plusieurs opérations.
             </p>
             <p className="mt-6 font-semibold">Le montant de la prestation dépend notamment :</p>
@@ -153,7 +153,7 @@ export default function FonctionnementTarifsPage() {
           <article id="ponctuel" className="flex scroll-mt-8 flex-col rounded-xl border border-[#071A31]/20 bg-white p-8 sm:p-10">
             <h2 className="text-2xl font-bold leading-tight">Les missions ponctuelles</h2>
             <p className="mt-4 text-[#071A31]/85">
-              ELVARRA peut intervenir dans le cadre de besoins spécifiques : préparation d'une
+              ELVARRA peut intervenir dans le cadre de besoins spécifiques : préparation d&apos;une
               opération, étude de prix, chiffrage, diagnostic organisationnel ou assistance
               technique.
             </p>
@@ -175,7 +175,7 @@ export default function FonctionnementTarifsPage() {
               Notre méthodologie
             </h2>
             <p className="mt-6 text-lg text-[#071A31]/85 sm:text-xl">
-              Chaque intervention fait l'objet d'un <strong>cadrage préalable</strong> permettant de
+              Chaque intervention fait l&apos;objet d&apos;un <strong>cadrage préalable</strong> permettant de
               préciser six points essentiels.
             </p>
             <p className="mt-4 text-lg text-[#071A31]/85">

@@ -1,5 +1,5 @@
 import { prisma } from './prisma';
-import { getAnalyticsData } from './analytics';
+/* import { getAnalyticsData } from './analytics'; */
 /* import { generateAnalyticsPDF } from './pdf-generator'; */
 
 // Timer pour le nettoyage automatique des analytics
@@ -153,7 +153,7 @@ export async function cleanupAllAnalytics(): Promise<void> {
     
     // ÉTAPE 1: Générer un PDF de sauvegarde AVANT suppression
     console.log('📊 [ANALYTICS CLEANUP] Génération du PDF de sauvegarde...');
-    const analyticsData = await getAnalyticsData(365); // Récupérer le maximum de données
+   /*  const analyticsData = await getAnalyticsData(365); // Récupérer le maximum de données */
     
    /*  if (analyticsData.pageViews > 0) {
       const pdfBuffer = await generateAnalyticsPDF(analyticsData, 'Sauvegarde complète avant nettoyage total');
