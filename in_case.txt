@@ -1,0 +1,150 @@
+model Newsletter {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  email       String   @unique
+  isActive    Boolean  @default(true)
+  subscribedAt DateTime @default(now())
+  unsubscribedAt DateTime?
+  source      String?  // "footer", "popup", "admin", etc.
+  tags        String[] // Pour segmenter les abonnés
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([isActive])
+}
+
+model Payment {
+  id              String   @id @default(auto()) @map("_id") @db.ObjectId
+  stripeSessionId String   @unique
+  stripePaymentIntentId String?
+  
+  // Informations client
+  customerEmail   String
+  customerName    String?
+  userId          String?  @db.ObjectId
+  user            User?    @relation(fields: [userId], references: [id])
+  
+  // Détails du paiement
+  amount          Float
+  currency        String   @default("eur")
+  status          PaymentStatus
+  description     String?
+  
+  // Article acheté
+  articleId       String?  @db.ObjectId
+  article         Article? @relation(fields: [articleId], references: [id])
+  
+  // Métadonnées
+  metadata        Json?
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  // Nouvelles relations
+  purchaseHistory PurchaseHistory[]
+
+  @@index([userId])
+  @@index([status])
+  @@index([createdAt])
+  @@index([articleId])
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCEEDED
+  FAILED
+  CANCELED
+}
+
+// Nouveau modèle pour les factures
+model Invoice {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId      String   @db.ObjectId
+  user        User     @relation(fields: [userId], references: [id])
+  
+  // Informations de facturation
+  invoiceNumber String @unique
+  stripeInvoiceId String?
+  
+  // Détails
+  amount      Float
+  currency    String   @default("eur")
+  taxAmount   Float    @default(0)
+  totalAmount Float
+  
+  // Statut
+  status      InvoiceStatus @default(DRAFT)
+  dueDate     DateTime?
+  paidAt      DateTime?
+  
+  // Articles facturés
+  items       InvoiceItem[]
+  
+  // Métadonnées
+  notes       String?
+  metadata    Json?
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([userId])
+  @@index([status])
+  @@index([createdAt])
+}
+
+// Nouveau modèle pour les éléments de facture
+model InvoiceItem {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  invoiceId   String   @db.ObjectId
+  invoice     Invoice  @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  
+  // Article
+  articleId   String   @db.ObjectId
+  article     Article  @relation(fields: [articleId], references: [id])
+  
+  // Détails
+  description String
+  quantity    Int      @default(1)
+  unitPrice   Float
+  totalPrice  Float
+  
+  createdAt   DateTime @default(now())
+}
+
+
+// Nouveau modèle pour l'historique des achats
+model PurchaseHistory {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId      String   @db.ObjectId
+  user        User     @relation(fields: [userId], references: [id])
+  
+  // Article acheté
+  articleId   String   @db.ObjectId
+  article     Article  @relation(fields: [articleId], references: [id])
+  
+  // Paiement
+  paymentId   String   @db.ObjectId
+  payment     Payment  @relation(fields: [paymentId], references: [id])
+  
+  // Métadonnées
+  purchaseDate DateTime @default(now())
+  price       Float
+  currency    String   @default("eur")
+  
+  // Accès
+  accessExpiresAt DateTime? // Si l'accès est limité dans le temps
+  
+  createdAt   DateTime @default(now())
+
+  @@index([userId])
+  @@index([articleId])
+  @@index([purchaseDate])
+}
+
+enum InvoiceStatus {
+  DRAFT
+  SENT
+  PAID
+  OVERDUE
+  CANCELLED
+}

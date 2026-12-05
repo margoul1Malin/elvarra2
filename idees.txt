@@ -1,0 +1,13 @@
+Pour Davila
+
+Garder Backlink payant /admin
+Génération Automatique Image ou Selection Manuelle pour les articles
+Demander Reseaux Sociaux
+
+Pour Moi
+- Vérifier tous les chemins mails : 
+    - Reset PAssword (Verifier sur lien réel)
+- Retapper Panel admin
+- Retapper Panel User
+- Calendly Cousumin
+- Retapper Design Image Articles > Mais faut Cloudinary #Sad 

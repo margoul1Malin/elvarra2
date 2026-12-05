@@ -1,0 +1,700 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Fix pour les barres de défilement multiples */
+.w-md-editor {
+  overflow: hidden !important;
+}
+
+.w-md-editor .w-md-editor-text-area,
+.w-md-editor .w-md-editor-preview {
+  overflow-y: auto !important;
+  scrollbar-width: thin !important;
+  scrollbar-color: rgba(255, 255, 255, 0.3) transparent !important;
+}
+
+.w-md-editor .w-md-editor-text-area::-webkit-scrollbar,
+.w-md-editor .w-md-editor-preview::-webkit-scrollbar {
+  width: 6px !important;
+}
+
+.w-md-editor .w-md-editor-text-area::-webkit-scrollbar-track,
+.w-md-editor .w-md-editor-preview::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+.w-md-editor .w-md-editor-text-area::-webkit-scrollbar-thumb,
+.w-md-editor .w-md-editor-preview::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.3) !important;
+  border-radius: 3px !important;
+}
+
+.w-md-editor .w-md-editor-text-area::-webkit-scrollbar-thumb:hover,
+.w-md-editor .w-md-editor-preview::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Fix pour éviter les conteneurs de scroll multiples dans l'admin */
+.admin-page-content {
+  height: 100%;
+  overflow: visible !important;
+}
+
+.admin-main-container {
+  max-height: calc(100vh - 8rem);
+  overflow-y: auto;
+}
+
+/* Éviter les conflits de scroll avec les cards */
+.card-content-scroll {
+  overflow: visible !important;
+}
+
+/* Optimisation des conteneurs flex dans l'admin */
+.admin-layout-container {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Styles pour l'éditeur markdown personnalisé */
+.custom-markdown-editor textarea {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+}
+
+.custom-markdown-editor textarea::-webkit-scrollbar {
+  width: 8px;
+}
+
+.custom-markdown-editor textarea::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-markdown-editor textarea::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+}
+
+.custom-markdown-editor textarea::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+.custom-markdown-editor .preview-content {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+}
+
+.custom-markdown-editor .preview-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.custom-markdown-editor .preview-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-markdown-editor .preview-content::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+}
+
+.custom-markdown-editor .preview-content::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Styles pour la preview markdown */
+.markdown-preview {
+  @apply text-foreground;
+}
+
+.markdown-preview h1 {
+  @apply text-3xl font-bold text-foreground mb-4 mt-6;
+}
+
+.markdown-preview h2 {
+  @apply text-2xl font-bold text-foreground mb-3 mt-5;
+}
+
+.markdown-preview h3 {
+  @apply text-xl font-bold text-foreground mb-2 mt-4;
+}
+
+.markdown-preview h4 {
+  @apply text-lg font-bold text-foreground mb-2 mt-3;
+}
+
+.markdown-preview h5 {
+  @apply text-base font-bold text-foreground mb-1 mt-2;
+}
+
+.markdown-preview h6 {
+  @apply text-sm font-bold text-foreground mb-1 mt-2;
+}
+
+.markdown-preview p {
+  @apply text-foreground mb-4 leading-relaxed;
+}
+
+.markdown-preview ul {
+  @apply list-disc mb-4 text-foreground;
+  padding-left: 1.5rem;
+}
+
+.markdown-preview ol {
+  @apply list-decimal mb-4 text-foreground;
+  padding-left: 1.5rem;
+}
+
+.markdown-preview li {
+  @apply mb-1;
+  margin-left: 0;
+}
+
+/* Styles pour les listes imbriquées */
+.markdown-preview ul ul {
+  @apply list-disc mb-2 mt-2;
+  padding-left: 1.5rem;
+}
+
+.markdown-preview ol ol {
+  @apply list-decimal mb-2 mt-2;
+  padding-left: 1.5rem;
+}
+
+.markdown-preview ul ol {
+  @apply list-decimal mb-2 mt-2;
+  padding-left: 1.5rem;
+}
+
+.markdown-preview ol ul {
+  @apply list-disc mb-2 mt-2;
+  padding-left: 1.5rem;
+}
+
+/* Différents types de puces pour les niveaux */
+.markdown-preview ul {
+  list-style-type: disc;
+}
+
+.markdown-preview ul ul {
+  list-style-type: circle;
+}
+
+.markdown-preview ul ul ul {
+  list-style-type: square;
+}
+
+/* Différents types de numérotation pour les niveaux */
+.markdown-preview ol {
+  list-style-type: decimal;
+}
+
+.markdown-preview ol ol {
+  list-style-type: lower-alpha;
+}
+
+.markdown-preview ol ol ol {
+  list-style-type: lower-roman;
+}
+
+.markdown-preview blockquote {
+  @apply border-l-4 border-primary pl-4 italic text-muted-foreground mb-4;
+}
+
+.markdown-preview code {
+  @apply bg-muted text-foreground px-1 py-0.5 rounded text-sm font-mono;
+}
+
+.markdown-preview pre {
+  @apply bg-muted text-foreground p-4 rounded-lg overflow-x-auto mb-4;
+}
+
+.markdown-preview pre code {
+  @apply bg-transparent p-0;
+}
+
+.markdown-preview a {
+  @apply text-primary hover:text-primary/80 underline;
+}
+
+.markdown-preview strong {
+  @apply font-bold text-foreground;
+}
+
+.markdown-preview em {
+  @apply italic text-foreground;
+}
+
+.markdown-preview img {
+  @apply max-w-full h-auto rounded-lg mb-4;
+}
+
+.markdown-preview table {
+  @apply w-full border-collapse border border-border mb-4;
+}
+
+.markdown-preview th {
+  @apply border border-border bg-muted px-4 py-2 text-left font-bold text-foreground;
+}
+
+.markdown-preview td {
+  @apply border border-border px-4 py-2 text-foreground;
+}
+
+.markdown-preview hr {
+  @apply border-t-2 border-border my-8;
+}
+
+/* Styles pour les composants personnalisés */
+.markdown-preview warning {
+  @apply block;
+}
+
+.markdown-preview info {
+  @apply block;
+}
+
+.markdown-preview success {
+  @apply block;
+}
+
+.markdown-preview error {
+  @apply block;
+}
+
+/* Styles pour les blocs personnalisés */
+.markdown-preview .warning-block {
+  @apply my-4 p-4 bg-yellow-50 dark:bg-yellow-950/20 border-l-4 border-yellow-400 dark:border-yellow-500 rounded-lg shadow-sm;
+}
+
+.markdown-preview .info-block {
+  @apply my-4 p-4 bg-blue-50 dark:bg-blue-950/20 border-l-4 border-blue-400 dark:border-blue-500 rounded-lg shadow-sm;
+}
+
+.markdown-preview .success-block {
+  @apply my-4 p-4 bg-green-50 dark:bg-green-950/20 border-l-4 border-green-400 dark:border-green-500 rounded-lg shadow-sm;
+}
+
+.markdown-preview .error-block {
+  @apply my-4 p-4 bg-red-50 dark:bg-red-950/20 border-l-4 border-red-400 dark:border-red-500 rounded-lg shadow-sm;
+}
+
+/* Améliorations des blocs de notes */
+.markdown-preview .warning-block strong,
+.markdown-preview .info-block strong,
+.markdown-preview .success-block strong,
+.markdown-preview .error-block strong {
+  @apply text-foreground font-bold mb-2 block;
+}
+
+.markdown-preview .warning-block {
+  @apply text-yellow-800 dark:text-yellow-200;
+}
+
+.markdown-preview .info-block {
+  @apply text-blue-800 dark:text-blue-200;
+}
+
+.markdown-preview .success-block {
+  @apply text-green-800 dark:text-green-200;
+}
+
+.markdown-preview .error-block {
+  @apply text-red-800 dark:text-red-200;
+}
+
+/* Animation pour le carousel infini */
+@keyframes scroll-infinite {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-scroll-infinite {
+  animation: scroll-infinite 30s linear infinite;
+}
+
+/* Styles pour l'éditeur markdown admin */
+.w-md-editor-preview .markdown-preview .warning-block,
+.w-md-editor-preview .markdown-preview .info-block,
+.w-md-editor-preview .markdown-preview .success-block,
+.w-md-editor-preview .markdown-preview .error-block {
+  @apply my-3 p-3 rounded-lg shadow-sm;
+}
+
+.w-md-editor-preview .markdown-preview .warning-block {
+  @apply bg-yellow-50 dark:bg-yellow-950/20 border-l-4 border-yellow-400 dark:border-yellow-500 text-yellow-800 dark:text-yellow-200;
+}
+
+.w-md-editor-preview .markdown-preview .info-block {
+  @apply bg-blue-50 dark:bg-blue-950/20 border-l-4 border-blue-400 dark:border-blue-500 text-blue-800 dark:text-blue-200;
+}
+
+.w-md-editor-preview .markdown-preview .success-block {
+  @apply bg-green-50 dark:bg-green-950/20 border-l-4 border-green-400 dark:border-green-500 text-green-800 dark:text-green-200;
+}
+
+.w-md-editor-preview .markdown-preview .error-block {
+  @apply bg-red-50 dark:bg-red-950/20 border-l-4 border-red-400 dark:border-red-500 text-red-800 dark:text-red-200;
+}
+
+/* Styles pour les tableaux dans l'éditeur markdown admin */
+.w-md-editor-preview .markdown-preview table {
+  @apply w-full border-collapse border border-border mb-4;
+}
+
+.w-md-editor-preview .markdown-preview th {
+  @apply border border-border bg-muted px-4 py-2 text-left font-bold text-foreground;
+}
+
+.w-md-editor-preview .markdown-preview td {
+  @apply border border-border px-4 py-2 text-foreground;
+}
+
+/* Animations pour la FAQ */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Styles pour les balises details/summary */
+details > summary {
+  list-style: none;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+details > summary::marker {
+  display: none;
+}
+
+/* Animations pour la Hero Section */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDelay {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  50% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 1s ease-out forwards;
+}
+
+.animate-fade-in-delay {
+  animation: fadeInDelay 1.5s ease-out forwards;
+}
+
+/* Effets de hover pour les cartes */
+.card-hover {
+  transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* ================================
+   FAQ - Pur CSS sans JavaScript
+   ================================ */
+
+/* Container FAQ */
+.faq-container {
+  @apply space-y-3;
+}
+
+/* Item FAQ */
+.faq-item {
+  @apply bg-gradient-to-br from-sky-50 via-white to-sky-50/50 
+         border-2 border-sky-200/60 rounded-2xl 
+         overflow-hidden transition-all duration-500 
+         hover:shadow-xl hover:shadow-sky-300/30 
+         hover:border-sky-300 hover:-translate-y-1;
+}
+
+.dark .faq-item {
+  @apply from-slate-800 via-slate-900 to-slate-800 
+         border-sky-700/50 hover:border-sky-600;
+}
+
+/* Summary - Question */
+.faq-summary {
+  @apply relative cursor-pointer select-none 
+         p-5 sm:p-6 
+         font-semibold text-base sm:text-lg 
+         text-slate-900 dark:text-white 
+         transition-all duration-300
+         flex items-start justify-between gap-4;
+}
+
+.faq-summary:hover {
+  @apply text-sky-700 dark:text-sky-400;
+}
+
+/* Icône chevron */
+.faq-icon {
+  @apply flex-shrink-0 w-6 h-6 sm:w-7 sm:h-7 
+         text-sky-600 dark:text-sky-400 
+         transition-transform duration-500 ease-out
+         mt-0.5;
+}
+
+/* Rotation de l'icône quand ouvert */
+details[open] .faq-icon {
+  @apply rotate-180;
+}
+
+/* Contenu - Réponse */
+.faq-content {
+  @apply px-5 sm:px-6 pb-5 sm:pb-6 pt-0
+         text-sm sm:text-base leading-relaxed 
+         text-slate-700 dark:text-slate-300;
+  /* Animation d'apparition */
+  animation: faqSlideDown 0.4s ease-out;
+  max-height: 1000px;
+}
+
+/* Animation slide down pour le contenu */
+@keyframes faqSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    max-height: 1000px;
+  }
+}
+
+/* Bordure supérieure du contenu */
+.faq-content::before {
+  content: '';
+  @apply block h-px bg-gradient-to-r from-transparent via-sky-300 to-transparent 
+         dark:via-sky-600 mb-4;
+}
+
+/* Indicateur visuel d'ouverture */
+details[open] .faq-item {
+  @apply bg-gradient-to-br from-sky-100 via-white to-sky-100/70 
+         border-sky-400 shadow-lg shadow-sky-200/50;
+}
+
+.dark details[open] .faq-item {
+  @apply from-slate-700 via-slate-800 to-slate-700 
+         border-sky-600 shadow-sky-900/50;
+}
+
+/* Effet de highlight au focus (accessibilité) */
+.faq-summary:focus-visible {
+  @apply outline-none ring-2 ring-sky-500 ring-offset-2 rounded-xl;
+}
+
+/* Amélioration pour mobile */
+@media (max-width: 640px) {
+  .faq-summary {
+    @apply text-base p-4;
+  }
+  
+  .faq-content {
+    @apply text-sm px-4 pb-4;
+  }
+  
+  .faq-icon {
+    @apply w-5 h-5;
+  }
+}
+
+/* Effet de pulse sur l'icône au hover */
+.faq-summary:hover .faq-icon {
+  animation: iconPulse 0.6s ease-in-out;
+}
+
+@keyframes iconPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+/* Style pour les liens dans les réponses FAQ */
+.faq-content a {
+  @apply text-sky-600 dark:text-sky-400 underline hover:text-sky-700 dark:hover:text-sky-300;
+}
+
+/* Style pour le texte en gras dans les réponses */
+.faq-content strong {
+  @apply font-bold text-slate-900 dark:text-white;
+}
+
+.darkbg {
+  background-color: #071A31;
+}
+
+.clearbg {
+  background-color: #FCFBF8;
+}
+
+.darktxt {
+  text-decoration-color: #071A31;
+}
+
+.cleartxt {
+  text-decoration-color: #FCFBF8;
+}

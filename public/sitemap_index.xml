@@ -1,0 +1,21 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <sitemap>
+    <loc>https://www.elvarra.fr/sitemap.xml</loc>
+  </sitemap>
+
+  <sitemap>
+    <loc>https://www.elvarra.fr/prestations/sitemap.xml</loc>
+  </sitemap>
+
+  <sitemap>
+    <loc>https://www.elvarra.fr/categories/sitemap.xml</loc>
+  </sitemap>
+
+  <sitemap>
+    <loc>https://www.elvarra.fr/ressources/sitemap.xml</loc>
+  </sitemap>
+
+</sitemapindex>
