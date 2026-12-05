@@ -1,6 +1,6 @@
 import { prisma } from './prisma';
 import { getAnalyticsData } from './analytics';
-import { generateAnalyticsPDF } from './pdf-generator';
+/* import { generateAnalyticsPDF } from './pdf-generator'; */
 
 // Timer pour le nettoyage automatique des analytics
 let cleanupTimer: NodeJS.Timeout | null = null;
@@ -76,7 +76,7 @@ export async function cleanupOldAnalytics(): Promise<void> {
  * Sauvegarde le PDF des analytics
  * Crée un fichier téléchargeable dans le dossier public
  */
-async function saveAnalyticsPDF(filename: string, pdfBuffer: Buffer): Promise<void> {
+/* async function saveAnalyticsPDF(filename: string, pdfBuffer: Buffer): Promise<void> {
   try {
     const fs = await import('fs');
     const path = await import('path');
@@ -97,7 +97,7 @@ async function saveAnalyticsPDF(filename: string, pdfBuffer: Buffer): Promise<vo
   } catch (error) {
     console.error('❌ [ANALYTICS CLEANUP] Erreur lors de la sauvegarde du PDF:', error);
   }
-}
+} */
 
 /**
  * Démarre le nettoyage automatique des analytics
@@ -155,7 +155,7 @@ export async function cleanupAllAnalytics(): Promise<void> {
     console.log('📊 [ANALYTICS CLEANUP] Génération du PDF de sauvegarde...');
     const analyticsData = await getAnalyticsData(365); // Récupérer le maximum de données
     
-    if (analyticsData.pageViews > 0) {
+   /*  if (analyticsData.pageViews > 0) {
       const pdfBuffer = await generateAnalyticsPDF(analyticsData, 'Sauvegarde complète avant nettoyage total');
       
       // Sauvegarder le PDF
@@ -163,7 +163,7 @@ export async function cleanupAllAnalytics(): Promise<void> {
       console.log(`💾 [ANALYTICS CLEANUP] PDF généré: ${filename}`);
       
       await saveAnalyticsPDF(filename, pdfBuffer);
-    }
+    } */
     
     // ÉTAPE 2: Supprimer TOUTES les PageViews APRÈS génération du PDF
     console.log('🗑️ [ANALYTICS CLEANUP] Suppression de TOUTES les PageViews...');
