@@ -81,16 +81,18 @@ export default function Navigation() {
           {/* Logo */}
           <div className="flex items-center">
             <Link href="/" className="flex items-center space-x-2">
-              <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+              {/* Le conteneur garde une hauteur fixe : agrandir le logo ne modifie pas la taille du header.
+                  Ajustez `scale-[...]` pour grossir ou réduire le texte (ex. 1.2 à 1.8). */}
+              <div className="relative h-14 w-44 sm:w-52">
                 <Image
-                  src="/LogoElvarra.png"
+                  src="/ElvarraHeader.png"
                   alt="Elvarra"
-                  width={64}
-                  height={64}
-                  className="rounded-lg bg-transparent overflow-hidden"
+                  fill
+                  priority
+                  sizes="208px"
+                  className="origin-left scale-[1.4] object-contain object-left"
                 />
               </div>
-              <span className="text-xl font-bold text-white">Elvarra</span>
             </Link>
           </div>
 
@@ -409,6 +411,22 @@ export default function Navigation() {
                               >
                                 <LogOut className="h-4 w-4" />
                               </Button>
+
+                              {user.isAdmin && (
+                                <Link href="/admin/dashboard">
+                                  <Badge className="bg-red-500 text-white hover:bg-red-600">
+                                    Admin
+                                  </Badge>
+                                </Link>
+                              )}
+
+                              {user.isSuperAdmin && (
+                                <Link href="/admin/dashboard">
+                                  <Badge className="bg-red-500 text-white hover:bg-red-600">
+                                    Super Admin
+                                  </Badge>
+                                </Link>
+                              )}
                             </div>
                           </div>
                         ) : (

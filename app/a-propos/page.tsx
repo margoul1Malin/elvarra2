@@ -15,7 +15,7 @@ const btnOnLight =
  */
 const founder: { name: string | null; photo: string | null; linkedin: string | null } = {
   name: null,
-  photo: null,
+  photo: "/PhotoLinkedin.jpeg",
   linkedin: null,
 };
 

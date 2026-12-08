@@ -3,17 +3,17 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { 
-  DropdownMenu, 
-  DropdownMenuContent, 
-  DropdownMenuItem, 
-  DropdownMenuSeparator, 
-  DropdownMenuTrigger 
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger
 } from "@/components/ui/dropdown-menu";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { 
+import {
   Table,
   TableBody,
   TableCell,
@@ -21,7 +21,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { 
+import {
   Tag,
   Plus,
   Edit,
@@ -106,6 +106,35 @@ export default function CategoriesPage() {
     }
   };
 
+  // Menu d'actions partagé entre le tableau (md+) et les cartes (mobile)
+  const renderActions = (category: Category) => (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="ghost" size="sm" aria-label={`Actions pour ${category.name}`}>
+          <MoreHorizontal className="h-4 w-4" />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuItem onClick={() => router.push(`/admin/dashboard/categories/${category.id}`)}>
+          <Edit className="mr-2 h-4 w-4" />
+          Modifier
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem
+          onClick={() => handleDeleteCategory(category.id)}
+          className="text-red-600"
+          disabled={category.articleCount > 0}
+        >
+          <Trash2 className="mr-2 h-4 w-4" />
+          Supprimer
+          {category.articleCount > 0 && (
+            <span className="ml-2 text-xs">(contient des articles)</span>
+          )}
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+
   if (isLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -125,21 +154,21 @@ export default function CategoriesPage() {
     <div className="flex h-screen bg-background">
 
       {/* Main Content */}
-      <div className="flex-1 flex flex-col">
-        {/* Header */}
-       
-
+      <div className="flex min-w-0 flex-1 flex-col">
         {/* Page Content */}
         <main className="flex-1 overflow-auto">
-          <div className="container mx-auto p-6">
-            <div className="flex justify-between items-center mb-8">
-              <div>
-                <h1 className="text-3xl font-bold">Catégories</h1>
+          <div className="container mx-auto p-4 sm:p-6">
+            <div className="mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-center sm:justify-between">
+              <div className="min-w-0">
+                <h1 className="text-2xl font-bold sm:text-3xl">Catégories</h1>
                 <p className="text-muted-foreground">
                   Gérez les catégories de vos articles
                 </p>
               </div>
-              <Button onClick={() => router.push("/admin/dashboard/categories/new")}>
+              <Button
+                className="w-full sm:w-auto"
+                onClick={() => router.push("/admin/dashboard/categories/new")}
+              >
                 <Plus className="mr-2 h-4 w-4" />
                 Nouvelle catégorie
               </Button>
@@ -167,7 +196,7 @@ export default function CategoriesPage() {
               </CardContent>
             </Card>
 
-            {/* Table des catégories */}
+            {/* Liste des catégories */}
             <Card>
               <CardHeader>
                 <CardTitle>Liste des catégories</CardTitle>
@@ -175,80 +204,88 @@ export default function CategoriesPage() {
                   {pagination.total} catégorie{pagination.total > 1 ? 's' : ''} au total
                 </CardDescription>
               </CardHeader>
-              <CardContent>
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead>Nom</TableHead>
-                      <TableHead>Slug</TableHead>
-                      <TableHead>Description</TableHead>
-                      <TableHead>Articles</TableHead>
-                      <TableHead className="text-right">Actions</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {categories.map((category) => (
-                      <TableRow key={category.id}>
-                        <TableCell>
-                          <div className="flex items-center gap-2">
-                            <Tag className="h-4 w-4 text-blue-500" />
-                            <span className="font-medium">{category.name}</span>
-                          </div>
-                        </TableCell>
-                        <TableCell>
-                          <code className="text-sm bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded">
-                            {category.slug}
-                          </code>
-                        </TableCell>
-                        <TableCell>
-                          <div className="text-sm text-muted-foreground max-w-xs truncate">
-                            {category.description || "Aucune description"}
-                          </div>
-                        </TableCell>
-                        <TableCell>
-                          <Badge className="bg-blue-100 text-blue-800 hover:bg-blue-100">
-                            {category.articleCount} article{category.articleCount > 1 ? 's' : ''}
-                          </Badge>
-                        </TableCell>
-                        <TableCell className="text-right">
-                          <DropdownMenu>
-                            <DropdownMenuTrigger asChild>
-                              <Button variant="ghost" size="sm">
-                                <MoreHorizontal className="h-4 w-4" />
-                              </Button>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent align="end">
-                              <DropdownMenuItem onClick={() => router.push(`/admin/dashboard/categories/${category.id}`)}>
-                                <Edit className="mr-2 h-4 w-4" />
-                                Modifier
-                              </DropdownMenuItem>
-                              <DropdownMenuSeparator />
-                              <DropdownMenuItem 
-                                onClick={() => handleDeleteCategory(category.id)}
-                                className="text-red-600"
-                                disabled={category.articleCount > 0}
-                              >
-                                <Trash2 className="mr-2 h-4 w-4" />
-                                Supprimer
-                                {category.articleCount > 0 && (
-                                  <span className="ml-2 text-xs">(contient des articles)</span>
-                                )}
-                              </DropdownMenuItem>
-                            </DropdownMenuContent>
-                          </DropdownMenu>
-                        </TableCell>
+              <CardContent className="px-4 sm:px-6">
+                {/* Mobile : cartes */}
+                <div className="space-y-3 md:hidden">
+                  {categories.map((category) => (
+                    <div key={category.id} className="rounded-lg border p-4">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="flex min-w-0 items-center gap-2">
+                          <Tag className="h-4 w-4 shrink-0 text-blue-500" />
+                          <span className="break-words font-medium">{category.name}</span>
+                        </div>
+                        <div className="-mr-2 -mt-1 shrink-0">{renderActions(category)}</div>
+                      </div>
+
+                      <code className="mt-2 inline-block max-w-full break-all rounded bg-gray-100 px-2 py-1 text-xs dark:bg-gray-800">
+                        {category.slug}
+                      </code>
+
+                      <p className="mt-2 line-clamp-3 text-sm text-muted-foreground">
+                        {category.description || "Aucune description"}
+                      </p>
+
+                      <div className="mt-3">
+                        <Badge className="bg-blue-100 text-blue-800 hover:bg-blue-100">
+                          {category.articleCount} article{category.articleCount > 1 ? 's' : ''}
+                        </Badge>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Tablette / desktop : tableau */}
+                <div className="hidden md:block">
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead>Nom</TableHead>
+                        <TableHead>Slug</TableHead>
+                        <TableHead>Description</TableHead>
+                        <TableHead>Articles</TableHead>
+                        <TableHead className="text-right">Actions</TableHead>
                       </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
+                    </TableHeader>
+                    <TableBody>
+                      {categories.map((category) => (
+                        <TableRow key={category.id}>
+                          <TableCell>
+                            <div className="flex items-center gap-2">
+                              <Tag className="h-4 w-4 text-blue-500" />
+                              <span className="font-medium">{category.name}</span>
+                            </div>
+                          </TableCell>
+                          <TableCell>
+                            <code className="text-sm bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded">
+                              {category.slug}
+                            </code>
+                          </TableCell>
+                          <TableCell>
+                            <div className="text-sm text-muted-foreground max-w-xs truncate">
+                              {category.description || "Aucune description"}
+                            </div>
+                          </TableCell>
+                          <TableCell>
+                            <Badge className="bg-blue-100 text-blue-800 hover:bg-blue-100">
+                              {category.articleCount} article{category.articleCount > 1 ? 's' : ''}
+                            </Badge>
+                          </TableCell>
+                          <TableCell className="text-right">
+                            {renderActions(category)}
+                          </TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                </div>
 
                 {/* Pagination */}
                 {pagination.pages > 1 && (
-                  <div className="flex items-center justify-between mt-4">
+                  <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <div className="text-sm text-muted-foreground">
                       Page {pagination.page} sur {pagination.pages}
                     </div>
-                    <div className="flex gap-2">
+                    <div className="grid grid-cols-2 gap-2 sm:flex">
                       <Button
                         variant="outline"
                         size="sm"
@@ -275,4 +312,4 @@ export default function CategoriesPage() {
       </div>
     </div>
   );
-} 
+}

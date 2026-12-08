@@ -11,7 +11,6 @@ export default function Footer() {
         <div className="col-span-1 md:col-span-2">
           <div className="flex items-center justify-center md:justify-start gap-2">
             <Image src="/LogoElvarra.png" alt="Elvarra" width={64} height={64} className="rounded-lg bg-transparent overflow-hidden"/>
-            <span className="font-semibold tracking-tight text-white">Elvarra</span>
           </div>
           <p className="text-sm text-white mt-4 max-w-prose">
               Vous avez les chantiers. Nous vous apportons les compétences pour les piloter.

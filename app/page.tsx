@@ -2,7 +2,6 @@ import Link from "next/link";
 
 import { prisma } from "@/lib/prisma";
 import ArticlesGrid from "@/components/articles-grid";
-import FloatingParticles from "@/components/floating-particles";
 import Image from "next/image";
 
 /**
@@ -11,6 +10,9 @@ import Image from "next/image";
  * - Marine : #071A31 (hero, sections sombres, texte principal, boutons)
  * Les nuances (bordures, textes secondaires) sont obtenues avec l'opacité de ces deux couleurs.
  */
+
+const HERO_IMAGE = "/elvarratest2.jpg";
+const HERO_IMAGE_ALT = "Chef de chantier ELVARRA sur un chantier du bâtiment";
 
 const btnPrimaryOnDark =
   "inline-flex items-center justify-center rounded-md bg-[#FCFBF8] px-6 py-3 text-base font-semibold text-[#071A31] transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FCFBF8]";
@@ -71,7 +73,7 @@ const metiers = [
     title: "Chargé d'affaires externalisé",
     text: "Développez votre activité, améliorez le traitement de vos demandes clients et structurez le suivi commercial et financier de vos affaires.",
     href: "/prestations/charge-d-affaires-externalise",
-    img: "/chargedaffaireexterne.webp"
+    img: "/chargedaffaire.jpg"
   },
 ];
 
@@ -135,46 +137,58 @@ export default async function Home() {
   return (
     <div className="bg-[#FCFBF8] text-[#071A31] pt-24">
       {/* ───────── 1. HERO ───────── */}
-      <section className="relative overflow-hidden rounded-b-2xl bg-[#071A31] text-[#FCFBF8] shadow-2xl lg:mx-8 lg:rounded-t-2xl">
-        <FloatingParticles />
-
-        <div className="relative z-10 mx-auto flex min-h-[680px] max-w-5xl flex-col items-center justify-center gap-8 px-6 py-20 text-center">
-          <p className="text-lg font-medium text-[#FCFBF8]/80 sm:text-xl">
-            ELVARRA — Pilotage &amp; conduite de travaux externalisés
-          </p>
-
-          <h1 className="text-4xl font-extrabold leading-tight tracking-tight drop-shadow-[0_0_20px_rgba(0,0,0,0.6)] sm:text-5xl lg:text-6xl">
-            Vous avez les chantiers. Nous vous apportons les compétences pour les piloter.
-          </h1>
-
-          <div className="max-w-3xl space-y-3 text-base text-[#FCFBF8]/90 sm:text-lg">
-            <p>
-              ELVARRA accompagne les entreprises du bâtiment dans le pilotage de leurs chantiers,
-              la coordination de leurs équipes et la gestion de leurs affaires.
-            </p>
-            <p>
-              Un renfort opérationnel expérimenté, à temps partagé, pour répondre à vos besoins
-              immédiats sans nécessairement recruter à temps plein.
-            </p>
+      <section className="overflow-hidden rounded-b-2xl bg-[#071A31] text-[#FCFBF8] shadow-2xl lg:mx-8 lg:rounded-t-2xl">
+        <div className="grid lg:min-h-[680px] lg:grid-cols-2">
+          {/* Image : bandeau en haut sur mobile, moitié gauche sur grand écran */}
+          <div className="relative h-64 sm:h-80 lg:h-auto">
+            <Image
+              src={HERO_IMAGE}
+              alt={HERO_IMAGE_ALT}
+              fill
+              priority
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover"
+            />
           </div>
 
-          <div className="flex flex-col gap-4 sm:flex-row">
-            <Link href="/contact" className={btnPrimaryOnDark}>
-              Parlons de votre besoin
-            </Link>
-            <Link href="/prestations" className={btnSecondaryOnDark}>
-              Découvrir nos prestations
-            </Link>
-          </div>
+          <div className="flex flex-col justify-center gap-6 px-6 py-12 sm:px-10 sm:py-16 lg:px-14 lg:py-20">
+            <p className="text-base font-medium text-[#FCFBF8]/80 sm:text-lg">
+              ELVARRA — Pilotage &amp; conduite de travaux externalisés
+            </p>
 
-          <ul className="mt-6 grid w-full max-w-4xl gap-x-8 gap-y-3 border-t border-[#FCFBF8]/20 pt-8 text-sm text-[#FCFBF8]/85 sm:grid-cols-2 lg:grid-cols-4">
-            {reassurance.map((item) => (
-              <li key={item} className="flex items-start justify-center gap-2 text-left lg:justify-start">
-                <Check light />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
+            <h1 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl xl:text-5xl">
+              Vous avez les chantiers. Nous vous apportons les compétences pour les piloter.
+            </h1>
+
+            <div className="space-y-3 text-base text-[#FCFBF8]/90 sm:text-lg">
+              <p>
+                ELVARRA accompagne les entreprises du bâtiment dans le pilotage de leurs chantiers,
+                la coordination de leurs équipes et la gestion de leurs affaires.
+              </p>
+              <p>
+                Un renfort opérationnel expérimenté, à temps partagé, pour répondre à vos besoins
+                immédiats sans nécessairement recruter à temps plein.
+              </p>
+            </div>
+
+            <div className="flex flex-col gap-4 sm:flex-row">
+              <Link href="/contact" className={btnPrimaryOnDark}>
+                Parlons de votre besoin
+              </Link>
+              <Link href="/prestations" className={btnSecondaryOnDark}>
+                Découvrir nos prestations
+              </Link>
+            </div>
+
+            <ul className="mt-2 grid gap-x-6 gap-y-3 border-t border-[#FCFBF8]/20 pt-6 text-sm text-[#FCFBF8]/85 sm:grid-cols-2">
+              {reassurance.map((item) => (
+                <li key={item} className="flex items-start gap-2">
+                  <Check light />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 

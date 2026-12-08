@@ -14,7 +14,8 @@ import {
   TrendingUp,
   Tag,
   Newspaper,
-  ChevronDown
+  ChevronDown,
+  CalendarDays
 } from "lucide-react";
 import { useState } from "react";
 import { useAuth } from "@/lib/hooks/useAuth";
@@ -23,7 +24,7 @@ interface SidebarItem {
   title: string;
   icon: React.ComponentType<{ className?: string }>;
   href: string;
-  items?: { title: string; href: string; disabled?: boolean }[];
+  items?: { title: string; href: string; disabled?: boolean; requiresSuperAdmin?: boolean }[];
   requiresSuperAdmin?: boolean;
 }
 
@@ -83,6 +84,15 @@ export function AdminSidebar({ className }: AdminSidebarProps) {
       ]
     },
     {
+      title: "Rendez-vous",
+      icon: CalendarDays,
+      href: "/admin/dashboard/rdv",
+      items: [
+        { title: "Calendrier", href: "/admin/dashboard/rdv" },
+        { title: "Configuration", href: "/admin/dashboard/rdv/configuration", requiresSuperAdmin: true }
+      ]
+    },
+    {
       title: "Analytics",
       icon: TrendingUp,
       href: "/admin/dashboard/analytics",
@@ -109,6 +119,10 @@ export function AdminSidebar({ className }: AdminSidebarProps) {
     }
     return true;
   });
+
+  // Sous-menus réservés aux super administrateurs
+  const canSee = (sub: { requiresSuperAdmin?: boolean }) =>
+    !sub.requiresSuperAdmin || (user && (user as any).isSuperAdmin); // eslint-disable-line @typescript-eslint/no-explicit-any
 
   const toggleExpanded = (title: string) => {
     setExpandedItems(prev => 
@@ -162,7 +176,7 @@ export function AdminSidebar({ className }: AdminSidebarProps) {
               
               {item.items && item.items.length > 0 && isExpanded(item.title) && (
                 <div className="ml-6 mt-2 space-y-1">
-                  {item.items.map((subItem) => (
+                  {item.items.filter(canSee).map((subItem) => (
                     <div key={subItem.href}>
                       {subItem.disabled ? (
                         <Button

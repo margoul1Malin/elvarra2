@@ -75,7 +75,7 @@ export default function EtudesConseilAmoPage() {
           <nav aria-label="Domaines d'intervention" className="mt-14 border-t border-[#FCFBF8]/30">
             <ul className="grid md:grid-cols-3 md:divide-x md:divide-[#FCFBF8]/20">
               {domaines.map((d) => (
-                <li key={d.id} className="border-b border-[#FCFBF8]/20 md:border-b-0">
+                <li key={d.id} className="border-b border-[#FCFBF8]/20 md:border-b-0 px-6">
                   <a
                     href={`#${d.id}`}
                     className="flex items-center justify-between gap-4 py-6 text-lg font-semibold transition hover:bg-[#FCFBF8]/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#FCFBF8] md:px-6 md:first:pl-0"

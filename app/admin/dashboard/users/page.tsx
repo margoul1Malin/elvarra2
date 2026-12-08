@@ -4,18 +4,18 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { 
-  DropdownMenu, 
-  DropdownMenuContent, 
-  DropdownMenuItem, 
-  DropdownMenuLabel, 
-  DropdownMenuSeparator, 
-  DropdownMenuTrigger 
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger
 } from "@/components/ui/dropdown-menu";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { 
+import {
   Table,
   TableBody,
   TableCell,
@@ -23,7 +23,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { 
+import {
   Menu,
   Plus,
   Edit,
@@ -176,13 +176,73 @@ export default function UsersPage() {
     return null;
   }
 
+  // Badge de rôle partagé entre tableau et cartes
+  const renderRole = (userItem: User) =>
+    userItem.isSuperAdmin ? (
+      <Badge className="bg-red-100 text-red-800 hover:bg-red-100">
+        <Crown className="mr-1 h-3 w-3" />
+        Super Admin
+      </Badge>
+    ) : userItem.isAdmin ? (
+      <Badge className="bg-purple-100 text-purple-800 hover:bg-purple-100">
+        <Shield className="mr-1 h-3 w-3" />
+        Admin
+      </Badge>
+    ) : (
+      <Badge variant="outline">
+        <User className="mr-1 h-3 w-3" />
+        Utilisateur
+      </Badge>
+    );
+
+  // Menu d'actions partagé entre tableau et cartes
+  const renderActions = (userItem: User) => (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="ghost" size="sm" aria-label={`Actions pour ${userItem.username}`}>
+          <MoreHorizontal className="h-4 w-4" />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuItem onClick={() => router.push(`/admin/dashboard/users/${userItem.id}`)}>
+          <Eye className="mr-2 h-4 w-4" />
+          Voir le profil
+        </DropdownMenuItem>
+        <DropdownMenuItem onClick={() => router.push(`/admin/dashboard/users/${userItem.id}/edit`)}>
+          <Edit className="mr-2 h-4 w-4" />
+          Modifier
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem
+          onClick={() => toggleAdminStatus(userItem.id, userItem.isAdmin)}
+          className={userItem.isAdmin ? "text-orange-600" : "text-purple-600"}
+        >
+          <Shield className="mr-2 h-4 w-4" />
+          {userItem.isAdmin ? "Révoquer admin" : "Promouvoir admin"}
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem
+          onClick={() => handleDeleteUser(userItem.id)}
+          className="text-red-600"
+          disabled={userItem.id === user.id}
+        >
+          <Trash2 className="mr-2 h-4 w-4" />
+          Supprimer
+          {userItem.id === user.id && (
+            <span className="ml-2 text-xs">(vous-même)</span>
+          )}
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+
   return (
     <div className="flex h-screen bg-background">
 
       {/* Main Content */}
-      <div className="flex-1 flex flex-col">
+      <div className="flex min-w-0 flex-1 flex-col">
         {/* Header */}
-        <header className="flex h-[60px] items-center gap-4 border-b bg-background px-6">
+        <header className="flex h-[60px] shrink-0 items-center gap-4 border-b bg-background px-4 sm:px-6">
           <Button
             variant="ghost"
             size="icon"
@@ -191,12 +251,12 @@ export default function UsersPage() {
           >
             <Menu className="h-4 w-4" />
           </Button>
-          
+
           <div className="flex items-center gap-4">
             <Button variant="ghost" size="icon">
               <Mail className="h-4 w-4" />
             </Button>
-            
+
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" className="relative h-8 w-8 rounded-full">
@@ -210,7 +270,7 @@ export default function UsersPage() {
                 <DropdownMenuLabel className="font-normal">
                   <div className="flex flex-col space-y-1">
                     <p className="text-sm font-medium leading-none">{user.username}</p>
-                    <p className="text-xs leading-none text-muted-foreground">
+                    <p className="break-all text-xs leading-none text-muted-foreground">
                       {user.email}
                     </p>
                   </div>
@@ -231,23 +291,27 @@ export default function UsersPage() {
 
         {/* Page Content */}
         <main className="flex-1 overflow-auto">
-          <div className="container mx-auto p-6">
-            <div className="flex justify-between items-center mb-8">
-              <div>
-                <h1 className="text-3xl font-bold">Utilisateurs</h1>
+          <div className="container mx-auto p-4 sm:p-6">
+            <div className="mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-center sm:justify-between">
+              <div className="min-w-0">
+                <h1 className="text-2xl font-bold sm:text-3xl">Utilisateurs</h1>
                 <p className="text-muted-foreground">
                   Gérez les utilisateurs de votre plateforme
                 </p>
               </div>
-              <div className="flex gap-2">
-                <Button 
-                  variant="outline" 
+              <div className="flex flex-col gap-2 sm:flex-row">
+                <Button
+                  variant="outline"
+                  className="w-full sm:w-auto"
                   onClick={() => router.push("/admin/dashboard/admins")}
                 >
                   <Crown className="mr-2 h-4 w-4" />
                   Administrateurs
                 </Button>
-                <Button onClick={() => router.push("/admin/dashboard/users/new")}>
+                <Button
+                  className="w-full sm:w-auto"
+                  onClick={() => router.push("/admin/dashboard/users/new")}
+                >
                   <Plus className="mr-2 h-4 w-4" />
                   Nouvel utilisateur
                 </Button>
@@ -288,7 +352,7 @@ export default function UsersPage() {
               </CardContent>
             </Card>
 
-            {/* Table des utilisateurs */}
+            {/* Liste des utilisateurs */}
             <Card>
               <CardHeader>
                 <CardTitle>Liste des utilisateurs</CardTitle>
@@ -296,120 +360,109 @@ export default function UsersPage() {
                   {pagination.total} utilisateur{pagination.total > 1 ? 's' : ''} au total
                 </CardDescription>
               </CardHeader>
-              <CardContent>
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead>Utilisateur</TableHead>
-                      <TableHead>Email</TableHead>
-                      <TableHead>Rôle</TableHead>
-                      <TableHead>Activité</TableHead>
-                      <TableHead>Date d&apos;inscription</TableHead>
-                      <TableHead className="text-right">Actions</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {users.map((userItem) => (
-                      <TableRow key={userItem.id}>
-                        <TableCell>
-                          <div className="flex items-center gap-3">
-                            <Avatar className="h-8 w-8">
-                              <AvatarImage src={`/avatars/${userItem.username.charAt(0).toLowerCase()}.png`} />
-                              <AvatarFallback>{userItem.username.charAt(0).toUpperCase()}</AvatarFallback>
-                            </Avatar>
-                            <div>
-                              <div className="font-medium">{userItem.username}</div>
-                              <div className="text-sm text-muted-foreground">ID: {userItem.id}</div>
-                            </div>
+              <CardContent className="px-4 sm:px-6">
+                {/* Mobile : cartes */}
+                <div className="space-y-3 md:hidden">
+                  {users.map((userItem) => (
+                    <div key={userItem.id} className="rounded-lg border p-4">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="flex min-w-0 items-center gap-3">
+                          <Avatar className="h-10 w-10 shrink-0">
+                            <AvatarImage src={`/avatars/${userItem.username.charAt(0).toLowerCase()}.png`} />
+                            <AvatarFallback>{userItem.username.charAt(0).toUpperCase()}</AvatarFallback>
+                          </Avatar>
+                          <div className="min-w-0">
+                            <div className="truncate font-medium">{userItem.username}</div>
+                            <div className="break-all text-xs text-muted-foreground">ID: {userItem.id}</div>
                           </div>
-                        </TableCell>
-                        <TableCell>
-                          <div className="flex items-center gap-2">
-                            <Mail className="h-4 w-4 text-muted-foreground" />
-                            {userItem.email}
-                          </div>
-                        </TableCell>
-                        <TableCell>
-                          {userItem.isSuperAdmin ? (
-                            <Badge className="bg-red-100 text-red-800 hover:bg-red-100">
-                              <Crown className="mr-1 h-3 w-3" />
-                              Super Admin
-                            </Badge>
-                          ) : userItem.isAdmin ? (
-                            <Badge className="bg-purple-100 text-purple-800 hover:bg-purple-100">
-                              <Shield className="mr-1 h-3 w-3" />
-                              Admin
-                            </Badge>
-                          ) : (
-                            <Badge variant="outline">
-                              <User className="mr-1 h-3 w-3" />
-                              Utilisateur
-                            </Badge>
-                          )}
-                        </TableCell>
-                        <TableCell>
-                          <div className="text-sm">
-                            <div>{userItem.articleCount} article{userItem.articleCount > 1 ? 's' : ''}</div>
-                            <div>{userItem.commentCount} commentaire{userItem.commentCount > 1 ? 's' : ''}</div>
-                          </div>
-                        </TableCell>
-                        <TableCell>
-                          <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                            <Calendar className="h-4 w-4" />
-                            {new Date(userItem.createdAt).toLocaleDateString('fr-FR')}
-                          </div>
-                        </TableCell>
-                        <TableCell className="text-right">
-                          <DropdownMenu>
-                            <DropdownMenuTrigger asChild>
-                              <Button variant="ghost" size="sm">
-                                <MoreHorizontal className="h-4 w-4" />
-                              </Button>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent align="end">
-                              <DropdownMenuItem onClick={() => router.push(`/admin/dashboard/users/${userItem.id}`)}>
-                                <Eye className="mr-2 h-4 w-4" />
-                                Voir le profil
-                              </DropdownMenuItem>
-                              <DropdownMenuItem onClick={() => router.push(`/admin/dashboard/users/${userItem.id}/edit`)}>
-                                <Edit className="mr-2 h-4 w-4" />
-                                Modifier
-                              </DropdownMenuItem>
-                              <DropdownMenuSeparator />
-                              <DropdownMenuItem 
-                                onClick={() => toggleAdminStatus(userItem.id, userItem.isAdmin)}
-                                className={userItem.isAdmin ? "text-orange-600" : "text-purple-600"}
-                              >
-                                <Shield className="mr-2 h-4 w-4" />
-                                {userItem.isAdmin ? "Révoquer admin" : "Promouvoir admin"}
-                              </DropdownMenuItem>
-                              <DropdownMenuSeparator />
-                              <DropdownMenuItem 
-                                onClick={() => handleDeleteUser(userItem.id)}
-                                className="text-red-600"
-                                disabled={userItem.id === user.id}
-                              >
-                                <Trash2 className="mr-2 h-4 w-4" />
-                                Supprimer
-                                {userItem.id === user.id && (
-                                  <span className="ml-2 text-xs">(vous-même)</span>
-                                )}
-                              </DropdownMenuItem>
-                            </DropdownMenuContent>
-                          </DropdownMenu>
-                        </TableCell>
+                        </div>
+                        <div className="-mr-2 -mt-1 shrink-0">{renderActions(userItem)}</div>
+                      </div>
+
+                      <div className="mt-3 flex items-start gap-2 text-sm">
+                        <Mail className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
+                        <span className="min-w-0 break-all">{userItem.email}</span>
+                      </div>
+
+                      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+                        {renderRole(userItem)}
+                        <span className="text-sm text-muted-foreground">
+                          {userItem.articleCount} article{userItem.articleCount > 1 ? 's' : ''} ·{' '}
+                          {userItem.commentCount} commentaire{userItem.commentCount > 1 ? 's' : ''}
+                        </span>
+                      </div>
+
+                      <div className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
+                        <Calendar className="h-4 w-4 shrink-0" />
+                        Inscrit le {new Date(userItem.createdAt).toLocaleDateString('fr-FR')}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Tablette / desktop : tableau */}
+                <div className="hidden md:block">
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead>Utilisateur</TableHead>
+                        <TableHead>Email</TableHead>
+                        <TableHead>Rôle</TableHead>
+                        <TableHead>Activité</TableHead>
+                        <TableHead>Date d&apos;inscription</TableHead>
+                        <TableHead className="text-right">Actions</TableHead>
                       </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
+                    </TableHeader>
+                    <TableBody>
+                      {users.map((userItem) => (
+                        <TableRow key={userItem.id}>
+                          <TableCell>
+                            <div className="flex items-center gap-3">
+                              <Avatar className="h-8 w-8">
+                                <AvatarImage src={`/avatars/${userItem.username.charAt(0).toLowerCase()}.png`} />
+                                <AvatarFallback>{userItem.username.charAt(0).toUpperCase()}</AvatarFallback>
+                              </Avatar>
+                              <div>
+                                <div className="font-medium">{userItem.username}</div>
+                                <div className="text-sm text-muted-foreground">ID: {userItem.id}</div>
+                              </div>
+                            </div>
+                          </TableCell>
+                          <TableCell>
+                            <div className="flex items-center gap-2">
+                              <Mail className="h-4 w-4 text-muted-foreground" />
+                              {userItem.email}
+                            </div>
+                          </TableCell>
+                          <TableCell>{renderRole(userItem)}</TableCell>
+                          <TableCell>
+                            <div className="text-sm">
+                              <div>{userItem.articleCount} article{userItem.articleCount > 1 ? 's' : ''}</div>
+                              <div>{userItem.commentCount} commentaire{userItem.commentCount > 1 ? 's' : ''}</div>
+                            </div>
+                          </TableCell>
+                          <TableCell>
+                            <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                              <Calendar className="h-4 w-4" />
+                              {new Date(userItem.createdAt).toLocaleDateString('fr-FR')}
+                            </div>
+                          </TableCell>
+                          <TableCell className="text-right">
+                            {renderActions(userItem)}
+                          </TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                </div>
 
                 {/* Pagination */}
                 {pagination.pages > 1 && (
-                  <div className="flex items-center justify-between mt-4">
+                  <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <div className="text-sm text-muted-foreground">
                       Page {pagination.page} sur {pagination.pages}
                     </div>
-                    <div className="flex gap-2">
+                    <div className="grid grid-cols-2 gap-2 sm:flex">
                       <Button
                         variant="outline"
                         size="sm"
@@ -436,4 +489,4 @@ export default function UsersPage() {
       </div>
     </div>
   );
-} 
+}

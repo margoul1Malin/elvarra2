@@ -36,6 +36,8 @@ model Contact {
   userId      String?       @db.ObjectId
   user        User?         @relation(fields: [userId], references: [id])
   replies     Reply[]
+
+  appointment Appointment?
 }
 
 model Reply {
@@ -589,3 +591,59 @@ enum TwoFactorType {
   RESET
 }
 
+enum AppointmentMode {
+  IN_PERSON // présentiel
+  PHONE     // téléphonique
+}
+
+enum AppointmentStatus {
+  CONFIRMED
+  CANCELLED
+}
+
+model Appointment {
+  id        String            @id @default(auto()) @map("_id") @db.ObjectId
+  startsAt  DateTime          // début du créneau (stocké en UTC)
+  endsAt    DateTime
+  mode      AppointmentMode
+  status    AppointmentStatus @default(CONFIRMED)
+
+  // Clé d'unicité du créneau : l'ISO de startsAt tant que le RDV est actif,
+  // "cancelled-<id>" une fois annulé. L'index unique de MongoDB empêche ainsi
+  // deux réservations simultanées sur le même créneau (course critique),
+  // tout en gardant l'historique des RDV annulés.
+  slotKey   String            @unique
+
+  contactId String            @unique @db.ObjectId
+  contact   Contact           @relation(fields: [contactId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @updatedAt
+
+  @@index([startsAt])
+  @@index([status])
+}
+
+model AppointmentSettings {
+  id             String   @id @default(auto()) @map("_id") @db.ObjectId
+  key            String   @unique
+  weekly         Json
+  slotMinutes    Int      @default(30)
+  minNoticeHours Int      @default(24)
+  maxDaysAhead   Int      @default(60)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model AppointmentBlock {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  weekday   Int?     // 0 = dimanche … 6 = samedi
+  dateFrom  String?  // AAAA-MM-JJ
+  dateTo    String?  // AAAA-MM-JJ
+  startTime String?  // HH:MM
+  endTime   String?  // HH:MM
+  reason    String?
+  createdAt DateTime @default(now())
+
+  @@index([weekday])
+}
