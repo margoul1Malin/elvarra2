@@ -58,10 +58,13 @@ export async function PUT(request: NextRequest) {
       return NextResponse.json({ error: 'Horizon invalide (1 à 365 jours)' }, { status: 400 });
     }
 
+    // Prisma attend une valeur JSON pure pour un champ Json (pas un Record typé)
+    const weeklyJson = JSON.parse(JSON.stringify(weekly));
+
     await prisma.appointmentSettings.upsert({
       where: { key: 'default' },
-      create: { key: 'default', weekly, slotMinutes, minNoticeHours, maxDaysAhead },
-      update: { weekly, slotMinutes, minNoticeHours, maxDaysAhead },
+      create: { key: 'default', weekly: weeklyJson, slotMinutes, minNoticeHours, maxDaysAhead },
+      update: { weekly: weeklyJson, slotMinutes, minNoticeHours, maxDaysAhead },
     });
 
     return NextResponse.json({ config: await getRdvConfig() });
